@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Joe Scanlin - Notes &amp; Posts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #111;
+            background: #fdfdfd;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 30px 2rem;
+        }
+
+        .writings-header {
+            margin-bottom: 2.25rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .byline {
+            font-size: 14px;
+            color: #828282;
+        }
+
+        .byline a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .byline a:hover {
+            text-decoration: underline;
+        }
+
+        .writing-item {
+            margin-bottom: 2rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .writing-item:last-child {
+            border-bottom: none;
+        }
+
+        .meta {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 0.45rem;
+            font-size: 13px;
+        }
+
+        .date {
+            color: #828282;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            background: #f0f0f0;
+            color: #666;
+            border-radius: 3px;
+            text-transform: lowercase;
+            font-size: 12px;
+        }
+
+        .writing-item h3 {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+
+        .writing-item h3 a {
+            color: #111;
+            text-decoration: none;
+        }
+
+        .writing-item h3 a:hover {
+            color: #2a7ae2;
+            text-decoration: underline;
+        }
+
+        .abstract {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 15px 2rem;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="writings-header">
+        <h1>Posts</h1>
+        <p class="byline">Joe Scanlin &middot; <a href="https://github.com/joescanlin">github.com/joescanlin</a></p>
+    </header>
+
+    <main>
+        <article class="writing-item">
+            <div class="meta">
+                <span class="date">December 2026</span>
+                <span class="status">internal post</span>
+            </div>
+            <h3><a href="./floor-sensor-gzip/">Making our floor sensor files 5x smaller without changing Gzip</a></h3>
+            <p class="abstract">Shaping fall-detection floor recordings before Gzip shrinks a 6,442-byte payload down to 1,304 bytes while unpacking to a byte-identical copy of the original file.</p>
+        </article>
+    </main>
+</body>
+</html>
