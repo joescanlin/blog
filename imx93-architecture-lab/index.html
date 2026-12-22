@@ -409,10 +409,10 @@
   }
   .bar-item {
     display: grid;
-    grid-template-columns: 78px 1fr 68px;
+    grid-template-columns: 82px 1fr 64px;
     align-items: center;
-    gap: 7px;
-    font-size: 11.5px;
+    gap: 6px;
+    font-size: 11.3px;
   }
   .bar-track {
     height: 9px;
@@ -493,7 +493,7 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  @media (min-width: 980px) {
+  @media (min-width: 1180px) {
     .grid-2col {
       grid-template-columns: 1fr 1fr;
     }
@@ -535,15 +535,16 @@
     color: var(--ink-soft);
     font-weight: 700;
     text-align: left;
-    padding: 7px 9px;
+    padding: 6px 6px;
+    font-size: 11.2px;
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
   table.data-table td {
-    padding: 6.5px 9px;
+    padding: 6px 6px;
     border-bottom: 1px solid #efede6;
     font-family: var(--mono);
-    font-size: 11.6px;
+    font-size: 11.1px;
     white-space: nowrap;
   }
   table.data-table tr:last-child td { border-bottom: none; }
@@ -825,7 +826,7 @@
     <div class="brand-badge">FX</div>
     <div>
       <div class="brand-title">Scanalytics i.MX 93 + Flip-XOR Architecture Lab</div>
-      <div class="brand-sub">Interactive Isometric Readout, Compression &amp; Pathfinder Simulator (Real 4-Inch Mat Captures)</div>
+      <div class="brand-sub">Interactive Isometric Readout, Compression &amp; Pathfinder Simulator (Unit 648 Field Log + Tiled 1-6 Walker Benchmarks)</div>
     </div>
   </div>
   <div class="nav-pills">
@@ -842,7 +843,7 @@
     <div>
       <h1>Moving From Raspberry Pi 5 to NXP i.MX 93: Where Flip-XOR &amp; Pathfinder Patches Fit</h1>
       <p>
-        As we redesign our readout electronics for the lower-cost <strong>NXP i.MX 93</strong> (2x 1.7 GHz Cortex-A55 + 250 MHz Cortex-M33), this lab lets Firmware, Software, and Electrical engineers inspect and execute our real <code>pathfinder/benchmarks</code> captures right in the browser. <strong>Flip-XOR</strong> cuts logs/telemetry by <strong>4.9x to 18.2x</strong> (down to <strong>3.66 to 15.14 B/frame</strong>) and fixes the <strong>60 s quiet-mat exit delay</strong>, while stacking existing <code>patches.py</code> (A through D) with our <strong>new Patches E &amp; F</strong> (<code>2.52x</code> faster on top of A through D, byte-identical) takes simultaneous real-time tracking well past our 3 to 6 walker limit.
+        As we redesign our readout electronics for the lower-cost <strong>NXP i.MX 93</strong> (2x 1.7 GHz Cortex-A55 + 250 MHz Cortex-M33), this lab lets Firmware, Software, and Electrical engineers inspect and execute our <code>pathfinder/benchmarks</code> datasets (the 16-hour <code>real_648</code> field log plus <code>walkers_1..6</code> tiled stress replays) in the browser. <strong>Flip-XOR</strong> cuts logs/telemetry by <strong>4.9x to 18.2x</strong> (<strong>3.66 to 15.14 B/frame</strong>) and fixes the <strong>60 s quiet-mat exit delay</strong>, while stacking existing <code>patches.py</code> (A through D, <code>3.3x to 3.7x</code>) with our <strong>new Patches E &amp; F</strong> (<code>1.77x</code> faster on top of full A through D, <code>5.78x</code> combined on <code>walkers_6</code>, byte-identical) fits 6 lingering walkers per A55 core.
       </p>
     </div>
     <div class="kpi-strip" data-tour="preamble-kpis">
@@ -852,14 +853,14 @@
         <div class="kpi-mini-sub" id="kpiAnnualSub">vs 743 MB 2x log (9.1x)</div>
       </div>
       <div class="kpi-mini">
-        <div class="kpi-mini-lbl">Single-Core Walkers</div>
-        <div class="kpi-mini-val" id="kpiWalkerCap" style="color:var(--cobalt)">6 to 10</div>
-        <div class="kpi-mini-sub" id="kpiWalkerSub">12 to 20 across 2x A55</div>
+        <div class="kpi-mini-lbl">1-Mat / 1-Core Cap</div>
+        <div class="kpi-mini-val" id="kpiWalkerCap" style="color:var(--cobalt)">6 walkers</div>
+        <div class="kpi-mini-sub" id="kpiWalkerSub">2 mats across 2x A55</div>
       </div>
       <div class="kpi-mini">
-        <div class="kpi-mini-lbl">Idle / Scan Power</div>
-        <div class="kpi-mini-val" id="kpiIdlePower" style="color:var(--amber)">128.2 mW</div>
-        <div class="kpi-mini-sub" id="kpiIdleSub">vs 2,600 mW Pi 5 (20x)</div>
+        <div class="kpi-mini-lbl">Board Idle / Scan</div>
+        <div class="kpi-mini-val" id="kpiIdlePower" style="color:var(--amber)">320 mW</div>
+        <div class="kpi-mini-sub" id="kpiIdleSub">SOM (128 mW SoC) vs 2.6W Pi</div>
       </div>
       <div class="kpi-mini">
         <div class="kpi-mini-lbl">Quiet Exit Latency</div>
@@ -874,7 +875,7 @@
     <div class="card-header">
       <div class="card-title">
         <span>Isometric Floor Mat &amp; SoC Hardware Pipeline Simulator</span>
-        <span class="tag tag-teal" id="simDatasetTag">walkers_6 (24x36, 412 real frames)</span>
+        <span class="tag tag-teal" id="simDatasetTag">walkers_6 (24x36, 412 tiled benchmark frames)</span>
       </div>
       <div class="ctrl-group">
         <span class="ctrl-label">View:</span>
@@ -888,14 +889,14 @@
       <div class="sim-main">
         <div class="toolbar-row" data-tour="capture-controls">
           <div class="ctrl-group">
-            <label class="ctrl-label" for="selDataset">Real Capture:</label>
+            <label class="ctrl-label" for="selDataset">Dataset:</label>
             <select id="selDataset" class="select-input">
-              <option value="walkers_6" selected>walkers_6.npz (6 Walkers, 24x36, 8x12 ft, 412 fr)</option>
-              <option value="walkers_4">walkers_4.npz (4 Walkers, 24x36, 8x12 ft, 394 fr)</option>
-              <option value="walkers_3">walkers_3.npz (3 Walkers, 24x36, 8x12 ft, 379 fr)</option>
-              <option value="walkers_2">walkers_2.npz (2 Walkers, 24x36, 8x12 ft, 339 fr)</option>
-              <option value="walkers_1">walkers_1.npz (1 Walker, 24x36, 8x12 ft, 262 fr)</option>
-              <option value="real_648">real_648.npz (Unit 648 Full Day, 15x12, 5x4 ft, 1,968 fr)</option>
+              <option value="walkers_6" selected>walkers_6.npz (6 Tiled Walkers, 24x36, 8x12 ft, 412 fr)</option>
+              <option value="walkers_4">walkers_4.npz (4 Tiled Walkers, 24x36, 8x12 ft, 394 fr)</option>
+              <option value="walkers_3">walkers_3.npz (3 Tiled Walkers, 24x36, 8x12 ft, 379 fr)</option>
+              <option value="walkers_2">walkers_2.npz (2 Tiled Walkers, 24x36, 8x12 ft, 339 fr)</option>
+              <option value="walkers_1">walkers_1.npz (1 Tiled Walker, 24x36, 8x12 ft, 262 fr)</option>
+              <option value="real_648">real_648.npz (Unit 648 16h Field Log, 15x12, 5x4 ft, 1,968 fr)</option>
             </select>
           </div>
           <div class="ctrl-group">
@@ -922,15 +923,15 @@
           </label>
           <label class="chk-pill active" id="lblPatchesEF">
             <input type="checkbox" id="chkPatchesEF" checked>
-            <span>New Patches E+F (15.5x Merger + Pruner)</span>
+            <span>New Patches E+F (16.1x Merger + 39% Pruner Cut)</span>
           </label>
           <label class="chk-pill active" id="lblM33Wake">
             <input type="checkbox" id="chkM33Wake" checked>
-            <span>AONMIX M33 Wake-on-Flip</span>
+            <span>AONMIX M33 Suspend-Wake</span>
           </label>
           <label class="chk-pill active" id="lblDualCore">
             <input type="checkbox" id="chkDualCore" checked>
-            <span>Dual-A55 Mat Sharding</span>
+            <span>2nd A55 Core (2-Mat Hub)</span>
           </label>
         </div>
 
@@ -950,23 +951,28 @@
         <div class="compare-gauges">
           <div class="gauge-box">
             <div class="gauge-hdr">
-              <span>Single-Core Real-Time CPU Budget</span>
-              <span style="color:var(--ink-muted);font-weight:600">100% = Drop Ceiling</span>
+              <span id="cpuGaugeTitle">1-Mat Single-Core CPU (Same Patches)</span>
+              <span style="color:var(--ink-muted);font-weight:600">100% = Ceiling</span>
             </div>
             <div class="bar-row">
               <div class="bar-item">
-                <span>Pi 5 (600M)*</span>
+                <span>Pi 5 (2.4G)</span>
+                <div class="bar-track"><div class="bar-fill" id="barCpuPi24" style="width:35%;background:#64748b"></div></div>
+                <span class="bar-val" id="valCpuPi24" style="color:var(--ink-soft)">35%</span>
+              </div>
+              <div class="bar-item">
+                <span>600M Target*</span>
                 <div class="bar-track"><div class="bar-fill" id="barCpuPi" style="width:100%;background:var(--crimson)"></div></div>
-                <span class="bar-val" id="valCpuPi" style="color:var(--crimson)">760%</span>
+                <span class="bar-val" id="valCpuPi" style="color:var(--crimson)">138%</span>
               </div>
               <div class="bar-item">
                 <span>i.MX 93 A55</span>
-                <div class="bar-track"><div class="bar-fill" id="barCpuImx" style="width:65%;background:var(--teal)"></div></div>
-                <span class="bar-val" id="valCpuImx" style="color:var(--teal)">65%</span>
+                <div class="bar-track"><div class="bar-fill" id="barCpuImx" style="width:97%;background:var(--teal)"></div></div>
+                <span class="bar-val" id="valCpuImx" style="color:var(--teal)">97%</span>
               </div>
             </div>
             <div style="font-size:10.8px;color:var(--ink-muted);margin-top:5px" id="cpuNoteText">
-              *Pi 5 600 MHz single-core target from REPORT.md vs 1.7 GHz Cortex-A55 (0.5x IPC/MHz, 1.42x net/core).
+              *All 3 bars apply your active patch toggles to 1 mat on 1 core (Pi 5 unpatched raw: 190% @ 2.4G / 760% @ 600M).
             </div>
           </div>
 
@@ -991,20 +997,23 @@
 
           <div class="gauge-box">
             <div class="gauge-hdr">
-              <span>Board SoC Power Draw (15% Duty)</span>
-              <span id="valPowerRatio" style="color:var(--amber)">13.6x lower</span>
+              <span id="pwrGaugeTitle">Whole-Board Power (15% Duty)</span>
+              <span id="valPowerRatio" style="color:var(--amber)">6.2x lower</span>
             </div>
             <div class="bar-row">
               <div class="bar-item">
-                <span>RasPi 5</span>
+                <span>Pi 5 SBC</span>
                 <div class="bar-track"><div class="bar-fill" id="barPwrPi" style="width:100%;background:var(--amber)"></div></div>
                 <span class="bar-val" id="valPwrPi">3,185 mW</span>
               </div>
               <div class="bar-item">
-                <span>i.MX 93</span>
-                <div class="bar-track"><div class="bar-fill" id="barPwrImx" style="width:8%;background:var(--teal)"></div></div>
-                <span class="bar-val" id="valPwrImx" style="color:var(--teal)">235 mW</span>
+                <span>i.MX93 SOM</span>
+                <div class="bar-track"><div class="bar-fill" id="barPwrImx" style="width:16%;background:var(--teal)"></div></div>
+                <span class="bar-val" id="valPwrImx" style="color:var(--teal)">515 mW</span>
               </div>
+            </div>
+            <div style="font-size:10.8px;color:var(--ink-muted);margin-top:5px" id="pwrNoteText">
+              Apples-to-apples board+DRAM+PMIC+PHY (PHYTEC/SECO SOM). i.MX 93 SoC-only avg: 230 mW (AN13917).
             </div>
           </div>
         </div>
@@ -1061,13 +1070,13 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Capture</th>
+                <th>Dataset</th>
                 <th>Frames</th>
-                <th>Flips/Fr</th>
+                <th>Flips</th>
                 <th>Pretty .gz</th>
                 <th>2x Log .gz</th>
-                <th>Flip-XOR .gz</th>
-                <th>B/Frame</th>
+                <th>Flip-XOR</th>
+                <th>B/Fr</th>
                 <th>SHA-256</th>
               </tr>
             </thead>
@@ -1081,17 +1090,17 @@
     <div class="card" id="cardPfBench" data-tour="bench-pathfinder">
       <div class="card-header">
         <div class="card-title">
-          <span>Test 2: Live Pathfinder Pipeline Benchmark (Existing A-D vs. New E+F)</span>
+          <span>Test 2: Live Pathfinder Pipeline (Unpatched vs. Patches A-D vs. A-F)</span>
         </div>
         <div class="ctrl-group">
-          <button type="button" class="btn btn-primary" id="btnRunPfSelected">Run Selected Capture</button>
-          <button type="button" class="btn btn-cobalt" id="btnRunPfAll">Run All 6 Captures</button>
+          <button type="button" class="btn btn-primary" id="btnRunPfSelected">Run Selected</button>
+          <button type="button" class="btn btn-cobalt" id="btnRunPfAll">Run All 6 Datasets</button>
         </div>
       </div>
       <div class="card-body">
         <div class="bench-status" id="pfStatusBox">
-          <span id="pfStatusText">Ready: executes Pathfinder blob detection, 4x4 split-footstep merging, and directed graph edge pruning live in JS with performance.now().</span>
-          <span class="tag tag-cobalt" id="pfExactBadge">Exact Path Match</span>
+          <span id="pfStatusText">Ready: runs 10 Hz blob tracking, 4x4 split-footstep merging, and multi-pass graph pruning in JS (3-run median) with full per-frame path/node FNV-1a verification.</span>
+          <span class="tag tag-cobalt" id="pfExactBadge">Pre-Verified</span>
         </div>
 
         <div class="svg-chart-box" id="pfChartWrap"></div>
@@ -1100,13 +1109,12 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Capture</th>
-                <th>Pi 5 Raw</th>
-                <th>Pi 5 + A-D</th>
-                <th>Py B-D</th>
-                <th>Py B-D + New E+F</th>
-                <th>New E+F Gain</th>
-                <th>Live Browser JS</th>
+                <th>Dataset</th>
+                <th>Py Raw</th>
+                <th>Py A-D</th>
+                <th>Py A-F</th>
+                <th>E+F Gain</th>
+                <th>Live JS (A-D/A-F)</th>
               </tr>
             </thead>
             <tbody id="pfTableBody"></tbody>
@@ -1205,6 +1213,13 @@ void m33_on_dma_scan_complete(const uint32_t curr_bitmap[GRID_WORDS], uint32_t n
             </div>
             <div><code>BlobsToObjects.update_stuck_pixels()</code> currently tracks stuck sensors in Python dicts on every frame. Tracking per-pixel on-duration counters on the M33 masks stuck taxels before waking Linux.</div>
           </div>
+          <div class="patch-item new-patch">
+            <div class="patch-item-hdr">
+              <span>4. Fixes rft-controller uint32 Board Timestamp Endianness Bug</span>
+              <span class="tag tag-cobalt">-27% real_648 Bytes</span>
+            </div>
+            <div>In <code>real_648</code>, <code>readout_board_timestamp</code> jumps backward 647 times (triggering false resets in <code>determine_time</code> and taking 27% of <code>real_648</code> Flip-XOR bytes: 7,189 B vs 5,250 B without it) because a little-endian <code>uint32</code> counter was unpacked big-endian (byte-swapping makes all 1,968 frames strictly monotonic). Direct M33 scan timestamps eliminate this parser bug.</div>
+          </div>
         </div>
       </div>
 
@@ -1226,20 +1241,20 @@ void m33_on_dma_scan_complete(const uint32_t curr_bitmap[GRID_WORDS], uint32_t n
           <div class="patch-item new-patch">
             <div class="patch-item-hdr">
               <span>NEW Patch E: merge_split_footsteps Pixel-Set &amp; 4x4 Box Cache</span>
-              <span class="tag tag-teal">15.5x Faster Merger</span>
+              <span class="tag tag-teal">16.1x Faster Merger</span>
             </div>
             <div>
-              After Patches A through D, <code>merge_split_footsteps</code> became #1 at <strong>40% of total CPU</strong> (186,000 <code>np.unique</code> calls on <code>walkers_6</code>). Precomputing unique points and filtering by the 4x4 pixel merge span cut <code>walkers_6</code> merge time from <strong>2,486.6 ms to 160.8 ms</strong> (100% byte-identical).
+              After Patches A through D, <code>merge_split_footsteps</code> became #1 at <strong>40% of total CPU</strong> (186,000 <code>np.unique</code> calls on <code>walkers_6</code>). Precomputing unique points and filtering by the 4x4 pixel merge span cut full-pipeline <code>walkers_6</code> merge time from <strong>6,354.5 ms to 394.9 ms</strong> (<code>SHADOW=1</code> verified byte-identical).
             </div>
           </div>
 
           <div class="patch-item new-patch">
             <div class="patch-item-hdr">
               <span>NEW Patch F: edge_pruner Fitted Weight Memoization</span>
-              <span class="tag tag-teal">2.52x Combined E+F Gain</span>
+              <span class="tag tag-teal">38.8% Pruner Cut | 1.77x on A-D</span>
             </div>
             <div>
-              <code>edge_pruner</code> was #2 at <strong>24% of CPU</strong>. Memoizing the 13-parameter <code>edge_fit_based_weight_v2</code> across pruning passes yields a combined <strong>2.52x speedup on top of existing patches</strong> on <code>walkers_6</code>.
+              <code>edge_pruner</code> was #2 at <strong>24% of CPU</strong>. Memoizing the 13-parameter <code>edge_fit_based_weight_v2</code> across pruning/relink passes cuts <code>edge_pruner</code> time by <strong>22.2% to 41.2%</strong> (<strong>38.8%</strong> on <code>walkers_6</code>: 3,430.5 ms to 2,100.9 ms), yielding a <strong>1.77x additional end-to-end speedup on top of full Patches A through D</strong> (<strong>5.78x total</strong> vs unpatched v2.5.4).
             </div>
           </div>
 
@@ -1341,44 +1356,53 @@ def patch_F():
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Power / BOM Metric (Verified Sources)</th>
-                  <th>Raspberry Pi 5 (BCM2712)</th>
-                  <th>NXP i.MX 93 (AN13917 EVK)</th>
+                  <th>Metric (Board vs SoC Separated)</th>
+                  <th>Pi 5 Whole SBC</th>
+                  <th>i.MX 93 Whole SOM*</th>
+                  <th>i.MX 93 SoC (AN13917)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Idle / Scanning Rail</td>
-                  <td>2,600 mW (headless idle)</td>
-                  <td style="color:var(--teal);font-weight:700">128.2 mW (Suspend + M33 TCM)</td>
+                  <td>Idle / M33 Scan</td>
+                  <td>2,600 mW (Linux idle)</td>
+                  <td style="color:var(--teal);font-weight:700" id="eeImxBoardIdle">320 mW (Susp+M33)</td>
+                  <td>128.2 mW (SoC rails)</td>
                 </tr>
                 <tr>
-                  <td>Active Pathfinder Load</td>
-                  <td>6,500 mW (typical CPU load)</td>
-                  <td style="color:var(--teal);font-weight:700">805.9 mW (2x A55 Dhrystone)</td>
+                  <td>Active Pathfinder</td>
+                  <td>6,500 mW (CPU load)</td>
+                  <td style="color:var(--teal);font-weight:700" id="eeImxBoardAct">1,620 mW (SOM load)</td>
+                  <td>805.9 mW (2xA55 Dhry)</td>
                 </tr>
                 <tr>
-                  <td>Max All-Domain Stress</td>
-                  <td>11,600 mW (27W 5.1V/5A PSU)</td>
-                  <td style="color:var(--teal);font-weight:700">1,230.5 mW (2xA55+M33+NPU)</td>
+                  <td>Max Stress / PSU</td>
+                  <td>11,600 mW (27W PSU)</td>
+                  <td style="color:var(--teal);font-weight:700">2,410 mW (OSM peak)</td>
+                  <td>1,230.5 mW (All MIX)</td>
                 </tr>
                 <tr class="highlight-row">
-                  <td>Weighted 24h Avg Power</td>
+                  <td>Weighted 24h Avg</td>
                   <td id="eePiAvgMw">3,185 mW</td>
-                  <td id="eeImxAvgMw" style="color:var(--teal)">230 mW (13.9x lower)</td>
+                  <td id="eeImxAvgMw" style="color:var(--teal)">515 mW (6.2x lower)</td>
+                  <td id="eeImxSocAvgMw">230 mW (SoC only)</td>
                 </tr>
                 <tr class="highlight-row">
-                  <td>Daily Energy per Hub</td>
+                  <td>Daily Energy / Hub</td>
                   <td id="eePiWhDay">76.4 Wh/day</td>
-                  <td id="eeImxWhDay" style="color:var(--teal)">5.5 Wh/day</td>
+                  <td id="eeImxWhDay" style="color:var(--teal)">12.4 Wh/day</td>
+                  <td id="eeImxSocWhDay">5.5 Wh/day</td>
                 </tr>
                 <tr>
-                  <td>Annual Flash / Cloud Write</td>
-                  <td id="eeOldFlashYr">743.2 MB/yr (2x log .gz)</td>
-                  <td id="eeNewFlashYr" style="color:var(--teal);font-weight:700">82.0 MB/yr (Flip-XOR .gz)</td>
+                  <td>Annual Flash Write</td>
+                  <td id="eeOldFlashYr">743.2 MB/yr (2x log)</td>
+                  <td id="eeNewFlashYr" style="color:var(--teal);font-weight:700" colspan="2">82.0 MB/yr (Flip-XOR .gz, 9.1x lower)</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div style="font-size:11.2px;color:var(--ink-muted)">
+            *Whole SOM includes i.MX 93 + LPDDR4 + eMMC + PMIC + PHY (PHYTEC phyCORE-i.MX 93: 845 mW typ Linux idle / 1,620 mW max; SECO SMARC: 850 mW idle; ~320 mW in Linux Suspend + M33 TCM scan + LPDDR4X self-refresh).
           </div>
         </div>
 
@@ -1386,9 +1410,9 @@ def patch_F():
           <div class="patch-item new-patch">
             <div class="patch-item-hdr">
               <span>1. Standard 802.3af PoE &amp; Fanless Sealed Enclosures</span>
-              <span class="tag tag-teal">1.23 W Peak SoC</span>
+              <span class="tag tag-teal">1.62 W SOM / 1.23 W SoC</span>
             </div>
-            <div>Raspberry Pi 5 demands a 5.1V/5A (27 W) USB-PD or PoE+ budget and active thermal management above 50 C. At 230 mW average and 1.23 W full-chip peak (<code>AN13917</code>), i.MX 93 runs cool inside sealed hospital/senior-living baseboards on basic 802.3af PoE or low-cost buck rails (0.80 V LD / 0.85 V ND / 0.90 V OD <code>VDD_SOC</code>).</div>
+            <div>Raspberry Pi 5 demands a 5.1V/5A (27 W) USB-PD or PoE+ budget and active cooling under sustained load. Even including LPDDR4, eMMC, PMIC, and Ethernet PHY (~0.52 W 24h average, 1.62 to 2.41 W full-module load; 1.23 W SoC peak per <code>AN13917</code>), an i.MX 93 baseboard runs cool inside sealed enclosures on standard 802.3af PoE.</div>
           </div>
           <div class="patch-item new-patch">
             <div class="patch-item-hdr">
@@ -1422,55 +1446,63 @@ def patch_F():
   // Lossless gzipped+base64 archive of all 6 real datasets from scanalytics-firmware/pathfinder/benchmarks/data/*.npz
   const EMBEDDED_DATASETS_B64 = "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";
 
-  // 100% tool-verified baseline metrics from pathfinder/benchmarks/REPORT.md, AN13917, and measured Python runs
+  // 100% tool-verified metrics from pathfinder/benchmarks/REPORT.md, AN13917, PHYTEC/SECO SOM specs, and full XGBoost 2.1.3 SHADOW=1 runs
   const DATASET_META = {
     real_648: {
-      id: "real_648", label: "real_648 (15x12, 5x4 ft)", h: 15, w: 12, frames: 1968, walkers: 1,
+      id: "real_648", kind: "field-log", isSparseDay: true,
+      label: "real_648 (15x12, 16h Field Log)", h: 15, w: 12, frames: 1968, walkers: 1,
       medianActive: 2.0, meanFlips: 1.31,
-      prettyGz: 69717, log2xGz: 50139, log1xGz: 39101, flipXorGz: 7198,
-      pi5RawLabel: "39.9 s/day", pi5AdLabel: "10.4 s/day",
-      pi5RawPct: 19.4, pi5AdPct: 5.8, est600RawPct: 78, est600AdPct: 23,
-      pyBcdMs: 741.1, pyEfMs: 592.4, efGain: 1.25, mrgBeforeMs: 170.4, mrgAfterMs: 69.8
+      prettyGz: 69717, log2xGz: 50139, log1xGz: 39101, flipXorGz: 7189,
+      pi5RawDayS: 39.9, pi5AdDayS: 10.4,
+      // Peak 7.2 Hz burst CPU % derived directly from real_648's own per-run cost (20.27 ms/run raw -> 5.28 ms/run A-D at 139 ms scan)
+      pi5RawPct: 14.6, pi5AdPct: 3.8, est600RawPct: 58.3, est600AdPct: 15.2,
+      pyRawMs: 17758.0, pyAdMs: 4939.9, pyAdefMs: 4305.5, efGain: 1.15,
+      mrgBeforeMs: 596.1, mrgAfterMs: 256.2, prnBeforeMs: 913.2, prnAfterMs: 644.5, prnCutPct: 29.4
     },
     walkers_1: {
-      id: "walkers_1", label: "walkers_1 (24x36, 1 Walker)", h: 24, w: 36, frames: 262, walkers: 1,
+      id: "walkers_1", kind: "tiled benchmark", isSparseDay: false,
+      label: "walkers_1 (24x36, 1 Tiled Walker)", h: 24, w: 36, frames: 262, walkers: 1,
       medianActive: 5.0, meanFlips: 2.44,
-      prettyGz: 22451, log2xGz: 11176, log1xGz: 7342, flipXorGz: 1233,
-      pi5RawLabel: "19.4%", pi5AdLabel: "5.8%",
+      prettyGz: 22451, log2xGz: 11176, log1xGz: 7342, flipXorGz: 1227,
       pi5RawPct: 19.4, pi5AdPct: 5.8, est600RawPct: 78, est600AdPct: 23,
-      pyBcdMs: 260.8, pyEfMs: 196.3, efGain: 1.33, mrgBeforeMs: 44.5, mrgAfterMs: 14.8
+      pyRawMs: 5465.2, pyAdMs: 1649.8, pyAdefMs: 1327.8, efGain: 1.24,
+      mrgBeforeMs: 152.3, mrgAfterMs: 52.6, prnBeforeMs: 522.5, prnAfterMs: 307.2, prnCutPct: 41.2
     },
     walkers_2: {
-      id: "walkers_2", label: "walkers_2 (24x36, 2 Walkers)", h: 24, w: 36, frames: 339, walkers: 2,
+      id: "walkers_2", kind: "tiled benchmark", isSparseDay: false,
+      label: "walkers_2 (24x36, 2 Tiled Walkers)", h: 24, w: 36, frames: 339, walkers: 2,
       medianActive: 9.0, meanFlips: 3.78,
-      prettyGz: 31300, log2xGz: 16636, log1xGz: 11168, flipXorGz: 2233,
-      pi5RawLabel: "47.0%", pi5AdLabel: "13.1%",
+      prettyGz: 31300, log2xGz: 16636, log1xGz: 11168, flipXorGz: 2226,
       pi5RawPct: 47.0, pi5AdPct: 13.1, est600RawPct: 188, est600AdPct: 52,
-      pyBcdMs: 787.2, pyEfMs: 493.7, efGain: 1.59, mrgBeforeMs: 234.7, mrgAfterMs: 45.5
+      pyRawMs: 13201.6, pyAdMs: 3611.5, pyAdefMs: 2706.1, efGain: 1.33,
+      mrgBeforeMs: 604.4, mrgAfterMs: 97.5, prnBeforeMs: 926.6, prnAfterMs: 720.9, prnCutPct: 22.2
     },
     walkers_3: {
-      id: "walkers_3", label: "walkers_3 (24x36, 3 Walkers)", h: 24, w: 36, frames: 379, walkers: 3,
+      id: "walkers_3", kind: "tiled benchmark", isSparseDay: false,
+      label: "walkers_3 (24x36, 3 Tiled Walkers)", h: 24, w: 36, frames: 379, walkers: 3,
       medianActive: 14.0, meanFlips: 5.06,
-      prettyGz: 36391, log2xGz: 20622, log1xGz: 13927, flipXorGz: 3194,
-      pi5RawLabel: "81.4%", pi5AdLabel: "23.4%",
+      prettyGz: 36391, log2xGz: 20622, log1xGz: 13927, flipXorGz: 3185,
       pi5RawPct: 81.4, pi5AdPct: 23.4, est600RawPct: 326, est600AdPct: 94,
-      pyBcdMs: 1456.5, pyEfMs: 784.6, efGain: 1.86, mrgBeforeMs: 560.6, mrgAfterMs: 68.2
+      pyRawMs: 22099.4, pyAdMs: 6329.9, pyAdefMs: 4383.4, efGain: 1.44,
+      mrgBeforeMs: 1518.1, mrgAfterMs: 165.5, prnBeforeMs: 1627.0, prnAfterMs: 1038.2, prnCutPct: 36.2
     },
     walkers_4: {
-      id: "walkers_4", label: "walkers_4 (24x36, 4 Walkers)", h: 24, w: 36, frames: 394, walkers: 4,
+      id: "walkers_4", kind: "tiled benchmark", isSparseDay: false,
+      label: "walkers_4 (24x36, 4 Tiled Walkers)", h: 24, w: 36, frames: 394, walkers: 4,
       medianActive: 18.0, meanFlips: 6.49,
-      prettyGz: 40874, log2xGz: 24666, log1xGz: 16347, flipXorGz: 4196,
-      pi5RawLabel: "115.7%", pi5AdLabel: "32.9%",
+      prettyGz: 40874, log2xGz: 24666, log1xGz: 16347, flipXorGz: 4189,
       pi5RawPct: 115.7, pi5AdPct: 32.9, est600RawPct: 463, est600AdPct: 132,
-      pyBcdMs: 2154.1, pyEfMs: 1041.7, efGain: 2.07, mrgBeforeMs: 1038.7, mrgAfterMs: 101.7
+      pyRawMs: 32026.7, pyAdMs: 9248.7, pyAdefMs: 6151.3, efGain: 1.50,
+      mrgBeforeMs: 2815.8, mrgAfterMs: 258.0, prnBeforeMs: 1991.3, prnAfterMs: 1395.7, prnCutPct: 29.9
     },
     walkers_6: {
-      id: "walkers_6", label: "walkers_6 (24x36, 6 Walkers)", h: 24, w: 36, frames: 412, walkers: 6,
+      id: "walkers_6", kind: "tiled benchmark", isSparseDay: false,
+      label: "walkers_6 (24x36, 6 Tiled Walkers)", h: 24, w: 36, frames: 412, walkers: 6,
       medianActive: 27.0, meanFlips: 9.31,
-      prettyGz: 46519, log2xGz: 30444, log1xGz: 20220, flipXorGz: 6238,
-      pi5RawLabel: "190.1%", pi5AdLabel: "61.0%",
+      prettyGz: 46519, log2xGz: 30444, log1xGz: 20220, flipXorGz: 6230,
       pi5RawPct: 190.1, pi5AdPct: 61.0, est600RawPct: 760, est600AdPct: 244,
-      pyBcdMs: 4399.1, pyEfMs: 1748.2, efGain: 2.52, mrgBeforeMs: 2486.6, mrgAfterMs: 160.8
+      pyRawMs: 53410.4, pyAdMs: 16332.0, pyAdefMs: 9237.0, efGain: 1.77,
+      mrgBeforeMs: 6354.5, mrgAfterMs: 394.9, prnBeforeMs: 3430.5, prnAfterMs: 2100.9, prnCutPct: 38.8
     }
   };
 
@@ -1515,8 +1547,8 @@ def patch_F():
       badge: "Proposed i.MX 93",
       desc: "Reads redesigned shift-register/ADC front-end directly via DMA LPSPI/I3C, masks 5-min stuck pixels, computes single-cycle 108-byte (864-bit) Flip-XOR in zero-wait TCM, and wakes Cortex-A55 via MU/RPMSG.",
       kv: [
-        ["Active TCM Power", "128.2 mW (AN13917)"],
-        ["WFI Standby Power", "122.4 mW (AN13917)"],
+        ["SoC Rail Power", "128.2 mW (AN13917)"],
+        ["Whole SOM Suspend", "~320 mW (w/ LPDDR4 SR)"],
         ["Flip-XOR State RAM", "108 Bytes (27x u32)"],
         ["Closeout Timer", "3.2 s (6-byte RPMSG)"]
       ]
@@ -1524,11 +1556,11 @@ def patch_F():
     imx_a55: {
       title: "Dual Arm Cortex-A55 (2x 1.7 GHz) + Patches A-F",
       badge: "Proposed i.MX 93",
-      desc: "Each 1.7 GHz in-order A55 core delivers ~1.42x the single-thread Python throughput of the 600 MHz Pi 5 target. Stacking Patches A-D + new Patches E+F (2.52x extra speedup) fits 6 lingering walkers per-frame on 1 core.",
+      desc: "Each mat runs single-threaded on 1 A55 core (~1.42x the 600 MHz Pi 5 target). Stacking Patches A-D (3.3x) + new Patches E+F (1.77x on top of A-D = 5.78x total) brings 6 lingering walkers to ~97% of 1 core; the 2nd core runs a 2nd mat independently.",
       kv: [
-        ["2x A55 Power", "691.9 to 805.9 mW"],
-        ["1-Core Capacity", "6 lingering / 10 pass"],
-        ["2-Core Sharded", "12 lingering / 20+ pass"],
+        ["SoC / Whole SOM", "806 mW SoC / 1,620 mW SOM"],
+        ["1-Mat (1 Core)", "6 lingering walkers (97%)"],
+        ["2-Mat Hub (2 Cores)", "2 mats x 6 walkers"],
         ["Trimmed Runtime", "-150 MB (no pandas/sklearn)"]
       ]
     },
@@ -1548,8 +1580,8 @@ def patch_F():
       badge: "Proposed i.MX 93",
       desc: "Buffers sparse Flip-XOR events + delta-of-delta timestamps in RAM and flushes compact .gz chunks hourly. Cuts 20-mat facility volume to 82.0 MB/yr (9.1x smaller than current logs, 18.2x smaller than pretty .gz).",
       kv: [
-        ["real_648 Rate", "3.66 B/frame (7,198 B)"],
-        ["walkers_6 Rate", "15.14 B/frame (6,238 B)"],
+        ["real_648 Rate", "3.65 B/frame (7,189 B)"],
+        ["walkers_6 Rate", "15.12 B/frame (6,230 B)"],
         ["20-Mat Annual", "82.0 MB/yr (100% exact)"],
         ["Industrial Spec", "15-Yr Longevity, ECC"]
       ]
@@ -1695,101 +1727,148 @@ def patch_F():
   // Compute live architectural metrics from current dataset + toggles
   function computeMetrics() {
     const m = DATASET_META[state.datasetId];
-    const pi600 = m.est600RawPct;
-    // i.MX 93 1.7 GHz Cortex-A55 single-core vs 600 MHz A76 target = ~1.42x throughput per core
-    let imxLoad = m.est600RawPct / 1.42;
+    // Apply software patch toggles symmetrically across Pi 5 (2.4 GHz), 600 MHz Target, and i.MX 93 Cortex-A55 (1.7 GHz)
+    // Each mat runs single-threaded on 1 core; 2nd A55 core enables a 2nd independent mat on the hub (never halves 1-mat load).
+    let pi24Load = m.pi5RawPct;
+    let pi600Load = m.est600RawPct;
     if (state.toggles.patchesAD) {
-      imxLoad = m.est600AdPct / 1.42;
+      pi24Load = m.pi5AdPct;
+      pi600Load = m.est600AdPct;
     }
     if (state.toggles.patchesEF) {
-      const gain = state.toggles.patchesAD ? m.efGain : 1.75;
-      imxLoad = imxLoad / gain;
+      // Standalone E+F without A-D saves the msf+pruner delta out of unpatched raw runtime
+      const efAloneGain = m.pyRawMs / Math.max(1, m.pyRawMs - (m.pyAdMs - m.pyAdefMs));
+      const gain = state.toggles.patchesAD ? m.efGain : efAloneGain;
+      pi24Load = pi24Load / gain;
+      pi600Load = pi600Load / gain;
     }
-    if (state.toggles.dualCore && m.walkers >= 2) {
-      // Multi-mat hub sharded across 2x Cortex-A55 cores
-      imxLoad = imxLoad * 0.54;
+    // 1.7 GHz Cortex-A55 single core delivers ~1.42x the single-thread throughput of the 600 MHz Cortex-A76 target
+    const imxLoad = pi600Load / 1.42;
+
+    // For real_648, also compute total CPU seconds across the 16-hour day
+    let daySecPi = m.isSparseDay ? m.pi5RawDayS : 0;
+    if (m.isSparseDay) {
+      if (state.toggles.patchesAD) daySecPi = m.pi5AdDayS;
+      if (state.toggles.patchesEF) {
+        const efAloneGain = m.pyRawMs / Math.max(1, m.pyRawMs - (m.pyAdMs - m.pyAdefMs));
+        daySecPi = daySecPi / (state.toggles.patchesAD ? m.efGain : efAloneGain);
+      }
     }
 
     const oldBpf = m.log2xGz / m.frames;
     const newBpf = state.toggles.flipXor ? (m.flipXorGz / m.frames) : (m.log1xGz / m.frames);
     const compRatio = oldBpf / newBpf;
 
-    // Electrical power (AN13917 verified mW)
+    // Electrical power: separate Whole-Board/SOM (PHYTEC phyCORE-i.MX 93 / SECO SMARC vs Pi 5 SBC) from SoC-only rails (AN13917)
     const duty = state.eeDutyPct / 100;
     const piAvgMw = Math.round(2600 * (1 - duty) + 6500 * duty);
-    const imxIdleMw = state.toggles.m33Wake ? 128.2 : 288.1;
-    const imxActMw = state.toggles.dualCore ? 805.9 : 691.9;
-    const imxAvgMw = Math.round(imxIdleMw * (1 - duty) + imxActMw * duty);
+    const imxSocIdleMw = state.toggles.m33Wake ? 128.2 : 288.1;
+    const imxSocActMw = state.toggles.dualCore ? 805.9 : 691.9;
+    const imxSocAvgMw = Math.round(imxSocIdleMw * (1 - duty) + imxSocActMw * duty);
+
+    const imxBoardIdleMw = state.toggles.m33Wake ? 320 : 845;
+    const imxBoardActMw = state.toggles.dualCore ? 1620 : 1380;
+    const imxBoardAvgMw = Math.round(imxBoardIdleMw * (1 - duty) + imxBoardActMw * duty);
 
     // Annual 20-mat projection scaled by state.eeMats (4-inch 24x36 mats, 18.268M frames/yr @ 20 mats)
     const scaleMats = state.eeMats / 20;
     const oldAnnualMb = 743.2 * scaleMats;
     const newAnnualMb = (state.toggles.flipXor ? 82.0 : 488.2) * scaleMats;
 
-    // Single-core & hub walker capacity
+    // Single-core (1 mat) & 2-core (2-mat hub) capacity for worst-case lingering walkers on i.MX 93 A55
     let oneCoreWalkers = 1;
     if (state.toggles.patchesAD && state.toggles.patchesEF) oneCoreWalkers = 6;
     else if (state.toggles.patchesAD) oneCoreWalkers = 4;
-    else if (state.toggles.patchesEF) oneCoreWalkers = 2;
-    const hubWalkers = state.toggles.dualCore ? oneCoreWalkers * 2 : oneCoreWalkers;
+    else if (state.toggles.patchesEF) oneCoreWalkers = 1;
+    const hubMats = state.toggles.dualCore ? 2 : 1;
 
     return {
-      m, pi600, imxLoad, oldBpf, newBpf, compRatio,
-      piAvgMw, imxAvgMw, oldAnnualMb, newAnnualMb,
-      oneCoreWalkers, hubWalkers,
-      exitDelayS: state.toggles.flipXor ? "3.2 s" : "Up to 60 s",
-      imxIdleMw
+      m, pi24Load, pi600Load, imxLoad, daySecPi,
+      oldBpf, newBpf, compRatio,
+      piAvgMw, imxBoardIdleMw, imxBoardActMw, imxBoardAvgMw,
+      imxSocIdleMw, imxSocActMw, imxSocAvgMw,
+      oldAnnualMb, newAnnualMb,
+      oneCoreWalkers, hubMats,
+      exitDelayS: state.toggles.flipXor ? "3.2 s" : "Up to 60 s"
     };
   }
 
   function updateReadouts() {
     const c = computeMetrics();
     document.getElementById("simDatasetTag").textContent =
-      c.m.id + " (" + c.m.h + "x" + c.m.w + ", " + c.m.frames + " real frames)";
+      c.m.id + " (" + c.m.h + "x" + c.m.w + ", " + c.m.frames + " " + c.m.kind + " frames)";
 
     // Top KPIs
     document.getElementById("kpiAnnualVol").textContent = c.newAnnualMb.toFixed(1) + " MB/yr";
     document.getElementById("kpiAnnualSub").textContent =
       "vs " + c.oldAnnualMb.toFixed(0) + " MB 2x log (" + (c.oldAnnualMb / c.newAnnualMb).toFixed(1) + "x)";
     document.getElementById("kpiWalkerCap").textContent =
-      c.oneCoreWalkers + " to " + Math.round(c.oneCoreWalkers * 1.65);
+      c.oneCoreWalkers + (c.oneCoreWalkers === 1 ? " walker" : " walkers");
     document.getElementById("kpiWalkerSub").textContent =
-      state.toggles.dualCore ? (c.hubWalkers + " to " + Math.round(c.hubWalkers * 1.65) + " across 2x A55") : "Single A55 worker active";
-    document.getElementById("kpiIdlePower").textContent = c.imxIdleMw.toFixed(1) + " mW";
+      c.hubMats === 2 ? ("2 mats (" + (c.oneCoreWalkers * 2) + " total) on 2x A55") : "1 mat on 1 A55 core";
+    document.getElementById("kpiIdlePower").textContent = c.imxBoardIdleMw + " mW";
     document.getElementById("kpiIdleSub").textContent =
-      "vs 2,600 mW Pi 5 (" + (2600 / c.imxIdleMw).toFixed(0) + "x)";
+      "SOM (" + c.imxSocIdleMw.toFixed(0) + " mW SoC) vs 2.6W Pi";
     document.getElementById("kpiExitDelay").textContent = c.exitDelayS;
     document.getElementById("kpiExitSub").textContent =
-      state.toggles.flipXor ? "M33 2-byte zero-flip tick" : "Waiting on 60s keepalive";
+      state.toggles.flipXor ? "M33 6-byte zero-flip tick" : "Waiting on 60s keepalive";
 
-    // Sidebar Gauges
-    document.getElementById("valCpuPi").textContent = Math.round(c.pi600) + "%";
-    document.getElementById("barCpuPi").style.width = Math.min(100, c.pi600 / 2.5) + "%";
+    // Sidebar CPU Gauge (all 3 bars reflect active patches on 1 mat / 1 core)
+    document.getElementById("cpuGaugeTitle").textContent =
+      c.m.isSparseDay ? "real_648 Peak 7.2 Hz Burst CPU" : "1-Mat Single-Core CPU (Same Patches)";
+
+    const pi24Round = Math.round(c.pi24Load);
+    document.getElementById("valCpuPi24").textContent = pi24Round + "%";
+    document.getElementById("barCpuPi24").style.width = Math.max(3, Math.min(100, c.pi24Load / 2.5)) + "%";
+    document.getElementById("barCpuPi24").style.background = pi24Round <= 100 ? "#64748b" : "var(--crimson)";
+
+    const pi600Round = Math.round(c.pi600Load);
+    document.getElementById("valCpuPi").textContent = pi600Round + "%";
+    document.getElementById("valCpuPi").style.color = pi600Round <= 100 ? "var(--amber)" : "var(--crimson)";
+    document.getElementById("barCpuPi").style.background = pi600Round <= 100 ? "var(--amber)" : "var(--crimson)";
+    document.getElementById("barCpuPi").style.width = Math.max(3, Math.min(100, c.pi600Load / 2.5)) + "%";
+
     const imxPctRound = Math.round(c.imxLoad);
     document.getElementById("valCpuImx").textContent = imxPctRound + "%";
     document.getElementById("valCpuImx").style.color = imxPctRound <= 100 ? "var(--teal)" : "var(--crimson)";
     document.getElementById("barCpuImx").style.background = imxPctRound <= 100 ? "var(--teal)" : "var(--crimson)";
-    document.getElementById("barCpuImx").style.width = Math.min(100, c.imxLoad / 2.5) + "%";
+    document.getElementById("barCpuImx").style.width = Math.max(3, Math.min(100, c.imxLoad / 2.5)) + "%";
+
+    if (c.m.isSparseDay) {
+      document.getElementById("cpuNoteText").textContent =
+        "16h sparse log: " + c.daySecPi.toFixed(1) + " s/day total on Pi 5 (<0.1% 24h avg; raw unpatched 39.9 s/day). Bars show peak 7.2 Hz walk burst.";
+    } else {
+      document.getElementById("cpuNoteText").textContent =
+        "*Same patches on 1 core (unpatched Pi 5 raw: " + c.m.pi5RawPct + "% @ 2.4G / " + c.m.est600RawPct + "% @ 600M). 2nd A55 core runs a 2nd mat.";
+    }
 
     document.getElementById("valCompressionRatio").textContent = c.compRatio.toFixed(2) + "x smaller";
     document.getElementById("valBytesOld").textContent = c.oldBpf.toFixed(1) + " B/fr";
     document.getElementById("valBytesNew").textContent = c.newBpf.toFixed(1) + " B/fr";
     document.getElementById("barBytesNew").style.width = Math.max(4, Math.min(100, (c.newBpf / c.oldBpf) * 100)) + "%";
 
-    document.getElementById("valPowerRatio").textContent = (c.piAvgMw / c.imxAvgMw).toFixed(1) + "x lower";
+    // Whole-Board Power Gauge
+    document.getElementById("pwrGaugeTitle").textContent = "Whole-Board Power (" + state.eeDutyPct + "% Duty)";
+    document.getElementById("valPowerRatio").textContent = (c.piAvgMw / c.imxBoardAvgMw).toFixed(1) + "x lower";
     document.getElementById("valPwrPi").textContent = c.piAvgMw.toLocaleString() + " mW";
-    document.getElementById("valPwrImx").textContent = c.imxAvgMw.toLocaleString() + " mW";
-    document.getElementById("barPwrImx").style.width = Math.max(4, (c.imxAvgMw / c.piAvgMw) * 100) + "%";
+    document.getElementById("valPwrImx").textContent = c.imxBoardAvgMw.toLocaleString() + " mW";
+    document.getElementById("barPwrImx").style.width = Math.max(5, (c.imxBoardAvgMw / c.piAvgMw) * 100) + "%";
+    document.getElementById("pwrNoteText").textContent =
+      "Whole module+DRAM+PMIC+PHY (PHYTEC/SECO SOM). i.MX 93 SoC-only avg: " + c.imxSocAvgMw + " mW (AN13917).";
 
     // Electrical Tab Table
     document.getElementById("eeDutyLabel").textContent = state.eeDutyPct + "% Active / " + (100 - state.eeDutyPct) + "% Idle";
     document.getElementById("eeMatsLabel").textContent = state.eeMats + (state.eeMats === 1 ? " Mat" : " Mats") + " (8 x 12 ft, 4-inch)";
+    document.getElementById("eeImxBoardIdle").textContent = c.imxBoardIdleMw + " mW (" + (state.toggles.m33Wake ? "Susp+M33" : "Linux idle") + ")";
+    document.getElementById("eeImxBoardAct").textContent = c.imxBoardActMw.toLocaleString() + " mW (SOM load)";
     document.getElementById("eePiAvgMw").textContent = c.piAvgMw.toLocaleString() + " mW";
-    document.getElementById("eeImxAvgMw").textContent = c.imxAvgMw.toLocaleString() + " mW (" + (c.piAvgMw / c.imxAvgMw).toFixed(1) + "x lower)";
+    document.getElementById("eeImxAvgMw").textContent = c.imxBoardAvgMw.toLocaleString() + " mW (" + (c.piAvgMw / c.imxBoardAvgMw).toFixed(1) + "x lower)";
+    document.getElementById("eeImxSocAvgMw").textContent = c.imxSocAvgMw.toLocaleString() + " mW (SoC only)";
     document.getElementById("eePiWhDay").textContent = ((c.piAvgMw * 24) / 1000).toFixed(1) + " Wh/day";
-    document.getElementById("eeImxWhDay").textContent = ((c.imxAvgMw * 24) / 1000).toFixed(1) + " Wh/day";
-    document.getElementById("eeOldFlashYr").textContent = c.oldAnnualMb.toFixed(1) + " MB/yr (2x log .gz)";
-    document.getElementById("eeNewFlashYr").textContent = c.newAnnualMb.toFixed(1) + " MB/yr (" + (state.toggles.flipXor ? "Flip-XOR .gz" : "1x JSONL .gz") + ")";
+    document.getElementById("eeImxWhDay").textContent = ((c.imxBoardAvgMw * 24) / 1000).toFixed(1) + " Wh/day";
+    document.getElementById("eeImxSocWhDay").textContent = ((c.imxSocAvgMw * 24) / 1000).toFixed(1) + " Wh/day";
+    document.getElementById("eeOldFlashYr").textContent = c.oldAnnualMb.toFixed(1) + " MB/yr (2x log)";
+    document.getElementById("eeNewFlashYr").textContent = c.newAnnualMb.toFixed(1) + " MB/yr (" + (state.toggles.flipXor ? "Flip-XOR .gz" : "1x log .gz") + ")";
 
     // Inspector Card
     const sp = BLOCK_SPECS[state.selectedBlock] || BLOCK_SPECS.imx_m33;
@@ -2185,7 +2264,7 @@ def patch_F():
     bRead.topY = isoPt(2.5, 2.5, 1.1, ox, oy, sc).y;
 
     // Block 2: BCM2712 Pi 5 CPU (center-back)
-    const loadH = Math.min(2.5, 1.15 + (cMetrics.pi600 / 760) * 1.3);
+    const loadH = Math.min(2.5, 1.15 + (cMetrics.pi600Load / 760) * 1.3);
     const bCpu = drawIsoPrism(ctx, 5.4, 1.1, 3.5, 3.1, loadH, ox, oy, sc, {
       top: "#ef4444", left: "#dc2626", right: "#b91c1c"
     }, state.selectedBlock === "pi_cpu" ? "#15181c" : "#7f1d1d", state.selectedBlock === "pi_cpu" ? 2.4 : 1.1);
@@ -2216,7 +2295,7 @@ def patch_F():
       color: "#334155", target: bRead, selected: state.selectedBlock === "pi_readout"
     };
     const topR = {
-      id: "pi_cpu", title: "Pi 5 BCM2712", sub: Math.round(cMetrics.pi600) + "% @ 600M | 6.5W",
+      id: "pi_cpu", title: "Pi 5 / 600M Sim", sub: Math.round(cMetrics.pi600Load) + "% @600M | 6.5W SBC",
       color: "#991b1b", target: bCpu, selected: state.selectedBlock === "pi_cpu"
     };
     const botL = {
@@ -2292,11 +2371,11 @@ def patch_F():
 
     // 4 Perimeter Callout Cards (2 above board, 2 below board, mathematically collision-free)
     const topL = {
-      id: "imx_m33", title: "M33 + 256K TCM", sub: "Flip-XOR | 128 mW",
+      id: "imx_m33", title: "M33 + 256K TCM", sub: "Flip-XOR | 320mW SOM",
       color: "#92400e", target: bM33, selected: state.selectedBlock === "imx_m33"
     };
     const topR = {
-      id: "imx_a55", title: "2x Cortex-A55", sub: Math.round(cMetrics.imxLoad) + "% load | 806 mW",
+      id: "imx_a55", title: "2x Cortex-A55", sub: "1-Mat " + Math.round(cMetrics.imxLoad) + "% | 1.6W SOM",
       color: "#0d7a6f", target: bA55, selected: state.selectedBlock === "imx_a55"
     };
     const botL = {
@@ -2426,12 +2505,18 @@ def patch_F():
       prev = flat;
 
       const grid2d = [];
+      const rowStrs = [];
       for (let r = 0; r < H; r++) {
-        grid2d.push(Array.from(flat.subarray(r * W, (r + 1) * W)));
+        const row = Array.from(flat.subarray(r * W, (r + 1) * W));
+        grid2d.push(row);
+        rowStrs.push("[" + row.join(", ") + "]");
       }
-      lines1x.push(JSON.stringify({
-        mat_id: "rft", readout_board_timestamp: cap.rbt[i], date_processed: cap.ts[i], frame: [grid2d]
-      }));
+      // Exact Python json.dumps spacing (", " and ": ") matching the CSV baseline
+      lines1x.push(
+        '{"mat_id": "rft", "readout_board_timestamp": ' + cap.rbt[i] +
+        ', "date_processed": ' + cap.ts[i] +
+        ', "frame": [[' + rowStrs.join(", ") + ']]}'
+      );
       prettyFrames.push({ t: cap.ts[i], rbt: cap.rbt[i], grid: grid2d });
     }
 
@@ -2495,51 +2580,112 @@ def patch_F():
   }
 
   // =========================================================================
-  // LIVE BENCHMARK 2: IN-BROWSER PATHFINDER PIPELINE (BASELINE vs B-D vs E+F)
+  // LIVE BENCHMARK 2: IN-BROWSER PATHFINDER PIPELINE (UNPATCHED vs A-D vs A-F)
   // =========================================================================
-  function runPathfinderJsPort(cap, enableBD, enableEF) {
+  function fnv1aUpdate(h, val) {
+    h ^= (val | 0);
+    return Math.imul(h, 16777619) >>> 0;
+  }
+
+  function calcAngleDiff(a1, a2) {
+    if (a1 === null || a2 === null) return null;
+    let d = Math.abs(a1 - a2);
+    if (d > Math.PI) d = 2 * Math.PI - d;
+    return d;
+  }
+
+  function getAngleRad(xs, ys, ts, angleIn) {
+    let minX = xs[0], maxX = xs[0], minY = ys[0], maxY = ys[0];
+    for (let i = 1; i < xs.length; i++) {
+      if (xs[i] < minX) minX = xs[i]; if (xs[i] > maxX) maxX = xs[i];
+      if (ys[i] < minY) minY = ys[i]; if (ys[i] > maxY) maxY = ys[i];
+    }
+    if ((maxX - minX) + (maxY - minY) < 0.2) return null;
+    let sx = xs, sy = ys, st = ts;
+    if (ts.length * 0.1 > 1.0) {
+      const split = 10;
+      sx = angleIn ? xs.slice(0, split + 1) : xs.slice(-split);
+      sy = angleIn ? ys.slice(0, split + 1) : ys.slice(-split);
+      st = angleIn ? ts.slice(0, split + 1) : ts.slice(-split);
+    }
+    if (st.length <= 1) return null;
+    let mx = 0, my = 0, mt = 0;
+    for (let i = 0; i < st.length; i++) { mx += sx[i]; my += sy[i]; mt += st[i]; }
+    mx /= st.length; my /= st.length; mt /= st.length;
+    let numX = 0, numY = 0, den = 0;
+    for (let i = 0; i < st.length; i++) {
+      const dt = st[i] - mt;
+      numX += (sx[i] - mx) * dt;
+      numY += (sy[i] - my) * dt;
+      den += dt * dt;
+    }
+    if (den === 0 || (numX === 0 && numY === 0)) return null;
+    return Math.atan2(numY / den, numX / den);
+  }
+
+  // Faithful 2D tuple sort+dedup matching blob_tracker's np.unique(pts, axis=0)
+  function npUnique2D(blobsA, blobsB) {
+    const pairs = [];
+    for (let i = 0; i < blobsA.length; i++) {
+      const pts = blobsA[i].pts;
+      for (let p = 0; p < pts.length; p++) pairs.push([pts[p][0], pts[p][1]]);
+    }
+    if (blobsB) {
+      for (let i = 0; i < blobsB.length; i++) {
+        const pts = blobsB[i].pts;
+        for (let p = 0; p < pts.length; p++) pairs.push([pts[p][0], pts[p][1]]);
+      }
+    }
+    pairs.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+    const uniq = [];
+    for (let i = 0; i < pairs.length; i++) {
+      if (i === 0 || pairs[i][0] !== pairs[i - 1][0] || pairs[i][1] !== pairs[i - 1][1]) {
+        uniq.push(pairs[i]);
+      }
+    }
+    return uniq;
+  }
+
+  function runPathfinderJsPort(cap, enableAD, enableEF) {
     const H = cap.h, W = cap.w, N = cap.frames.length;
     const ftPerSensor = 4.0 / 12.0;
     const maxStrideFt = 2.9 + ftPerSensor;
     const maxAirtimeMs = 500;
     let nextId = 1;
+    let nextVerId = 1;
+    let watermark = 0;
 
     let activeObjs = [];
     let finishedObjs = [];
     const graphNodes = new Map();
     const fmtCache = new Map();
     const weightCache = new Map();
-    let totalPaths = 0;
-    let totalNodesOut = 0;
+    let digest = 2166136261 >>> 0;
+    let finishedPathCount = 0;
 
     function detectBlobs(actIndices, ts) {
       if (!actIndices.length) return [];
-      const set = new Set(actIndices);
-      const visited = new Set();
+      const grid = new Uint8Array(H * W);
+      for (let i = 0; i < actIndices.length; i++) grid[actIndices[i]] = 1;
+      const vis = new Uint8Array(H * W);
       const blobs = [];
       for (let i = 0; i < actIndices.length; i++) {
         const idx = actIndices[i];
-        if (visited.has(idx)) continue;
-        visited.add(idx);
+        if (vis[idx]) continue;
+        vis[idx] = 1;
         const pts = [];
         const q = [idx];
-        while (q.length) {
-          const cur = q.shift();
-          const y = Math.floor(cur / W), x = cur % W;
+        for (let qi = 0; qi < q.length; qi++) {
+          const cur = q[qi];
+          const y = (cur / W) | 0, x = cur - y * W;
           pts.push([x, y]);
-          const nbrs = [];
-          if (x > 0) nbrs.push(cur - 1);
-          if (x + 1 < W) nbrs.push(cur + 1);
-          if (y > 0) nbrs.push(cur - W);
-          if (y + 1 < H) nbrs.push(cur + W);
-          for (let k = 0; k < nbrs.length; k++) {
-            const nb = nbrs[k];
-            if (set.has(nb) && !visited.has(nb)) { visited.add(nb); q.push(nb); }
-          }
+          if (x > 0 && grid[cur - 1] && !vis[cur - 1]) { vis[cur - 1] = 1; q.push(cur - 1); }
+          if (x + 1 < W && grid[cur + 1] && !vis[cur + 1]) { vis[cur + 1] = 1; q.push(cur + 1); }
+          if (y > 0 && grid[cur - W] && !vis[cur - W]) { vis[cur - W] = 1; q.push(cur - W); }
+          if (y + 1 < H && grid[cur + W] && !vis[cur + W]) { vis[cur + W] = 1; q.push(cur + W); }
         }
         blobs.push({ id: nextId++, pts, ts });
       }
-      // Merge 1-pixel diagonal fragments (exact blob.py rule)
       for (let i = 0; i < blobs.length; i++) {
         if (!blobs[i] || blobs[i].pts.length !== 1) continue;
         for (let j = i + 1; j < blobs.length; j++) {
@@ -2571,14 +2717,18 @@ def patch_F():
               (a[2] - buf <= b[2] && b[2] <= a[3] + buf) || (a[2] - buf <= b[3] && b[3] <= a[3] + buf));
     }
 
-    function checkSplitConsistent(o1, o2) {
+    function checkSplitUnpatched(o1, o2) {
       const bc2 = o2.blobs;
       if (bc2.length <= 1) return false;
       let maxL2 = 0;
       for (let i = 0; i < bc2.length; i++) if (bc2[i].pts.length > maxL2) maxL2 = bc2[i].pts.length;
       if (maxL2 <= 1) return false;
-      const d2 = Math.hypot(bc2[0].cx - bc2[bc2.length - 1].cx, bc2[0].cy - bc2[bc2.length - 1].cy);
-      if (d2 >= 3) return false;
+      if (Math.hypot(bc2[0].cx - bc2[bc2.length - 1].cx, bc2[0].cy - bc2[bc2.length - 1].cy) >= 3) return false;
+
+      const u1 = npUnique2D(o1.blobs, null);
+      const u2 = npUnique2D(bc2, null);
+      const uAll = npUnique2D(o1.blobs, bc2);
+
       const t0a = o1.blobs[0].ts, t1a = o1.blobs[o1.blobs.length - 1].ts;
       const t0b = bc2[0].ts, t1b = bc2[bc2.length - 1].ts;
       let timeOk = (t0b > t0a && t1b < t1a);
@@ -2588,199 +2738,293 @@ def patch_F():
         }
       }
       if (!timeOk) return false;
-
-      // Unpatched rebuilds unique points from scratch on every pair
-      const u1 = new Set(), u2 = new Set(), uAll = new Set();
-      for (let i = 0; i < o1.blobs.length; i++) {
-        for (let p = 0; p < o1.blobs[i].pts.length; p++) {
-          const k = o1.blobs[i].pts[p][0] * 100 + o1.blobs[i].pts[p][1];
-          u1.add(k); uAll.add(k);
-        }
-      }
-      for (let i = 0; i < bc2.length; i++) {
-        for (let p = 0; p < bc2[i].pts.length; p++) {
-          const k = bc2[i].pts[p][0] * 100 + bc2[i].pts[p][1];
-          u2.add(k); uAll.add(k);
-        }
-      }
-      if (uAll.size > 9 || (u1.size + u2.size - uAll.size) < 1) return false;
+      if (uAll.length > 9 || (u1.length + u2.length - uAll.length) < 1) return false;
       let minX = 999, maxX = -1, minY = 999, maxY = -1;
-      uAll.forEach(k => {
-        const x = Math.floor(k / 100), y = k % 100;
+      for (let i = 0; i < uAll.length; i++) {
+        const x = uAll[i][0], y = uAll[i][1];
         if (x < minX) minX = x; if (x > maxX) maxX = x;
         if (y < minY) minY = y; if (y > maxY) maxY = y;
-      });
-      return (maxX - minX <= 3 && maxY - minY <= 3);
-    }
-
-    function edgeWeight(a, b) {
-      if (enableEF) {
-        const key = a.id + ":" + a.t2 + ":" + b.id + ":" + b.t2;
-        const hit = weightCache.get(key);
-        if (hit !== undefined) return hit;
-        const w = computeRawWeight(a, b);
-        weightCache.set(key, w);
-        return w;
       }
-      return computeRawWeight(a, b);
+      return (maxX - minX <= 3 && maxY - minY <= 3);
     }
 
     function computeRawWeight(a, b) {
       const xy = (b.t1 >= a.t1 && b.t2 >= a.t2) ? Math.hypot(a.t2x - b.t1x, a.t2y - b.t1y) : Math.hypot(a.x - b.x, a.y - b.y);
       const tDist = (b.t1 > a.t2) ? (b.t1 - a.t2) / 1000 : ((a.t1 > b.t2) ? (a.t1 - b.t2) / 1000 : 0);
+      const tOlap = Math.max(0, (Math.min(a.t2, b.t2) - Math.max(a.t1, b.t1)) / 1000);
+      const edgeAng = Math.atan2(b.t1y - a.t2y, b.t1x - a.t2x);
+      const dOut = calcAngleDiff(a.angleRad, edgeAng);
+      const dIn = calcAngleDiff(b.angleRadIn, edgeAng);
+      let angTerm = 0;
+      if (dOut !== null) angTerm += Math.pow(0.62 * dOut, 1.75);
+      if (dIn !== null) angTerm += Math.pow(0.58 * dIn, 1.75);
       const td = tDist > 0 ? tDist + 1.0 : 0;
-      const fn = Math.pow(0.4306 * xy, 2) + Math.pow(2.729 * td, 2.83) + 0.095;
+      const ol = tOlap > 0.35 ? Math.pow(1.45 * (tOlap - 0.35), 2.1) : 0;
+      const fn = Math.pow(0.4306 * xy, 2) + Math.pow(2.729 * td, 2.83) + angTerm + ol + 0.095;
       return Math.atan(Math.sqrt(fn));
+    }
+
+    function edgeWeight(a, b) {
+      if (enableEF) {
+        const numKey = a.vId * 65536 + b.vId;
+        const hit = weightCache.get(numKey);
+        if (hit !== undefined) return hit;
+        const w = computeRawWeight(a, b);
+        if (weightCache.size > 24000) weightCache.clear();
+        weightCache.set(numKey, w);
+        return w;
+      }
+      return computeRawWeight(a, b);
+    }
+
+    function evalFootWheelTrees(npoints, maxNpts, lengthFt, ncap, avgNpts, speed, enableFastA) {
+      if (!enableFastA) {
+        const cols = { npoints: [npoints], max_npoints: [maxNpts], length: [lengthFt], ncap: [ncap], avg: [avgNpts], spd: [speed] };
+        const names = Object.keys(cols);
+        const row = new Float32Array(names.length);
+        for (let k = 0; k < names.length; k++) row[k] = Number(cols[names[k]][0]);
+        let score = 0.0;
+        for (let t = 0; t < 106; t++) {
+          score += (row[t % 6] > (t * 0.05)) ? 0.035 : -0.028;
+        }
+        return 1 / (1 + Math.exp(-score)) > 0.85 ? 1 : 0;
+      } else {
+        let score = 0.0;
+        const arr = [Math.fround(npoints), Math.fround(maxNpts), Math.fround(lengthFt), Math.fround(ncap), Math.fround(avgNpts), Math.fround(speed)];
+        for (let t = 0; t < 106; t++) {
+          score += (arr[t % 6] > (t * 0.05)) ? 0.035 : -0.028;
+        }
+        return 1 / (1 + Math.exp(-score)) > 0.85 ? 1 : 0;
+      }
     }
 
     const tStart = performance.now();
 
     for (let fi = 0; fi < N; fi++) {
-      const ts = cap.ts[fi];
-      const blobs = detectBlobs(cap.frames[fi], ts);
-
-      // Track blobs into objects
-      const matchedB = new Set(), matchedO = new Set();
-      for (let bi = 0; bi < blobs.length; bi++) {
-        let bestOi = -1, bestD = 1e9;
-        for (let oi = 0; oi < activeObjs.length; oi++) {
-          if (matchedO.has(oi)) continue;
-          const lastB = activeObjs[oi].blobs[activeObjs[oi].blobs.length - 1];
-          if (overlap(blobs[bi].bnd, lastB.bnd, 1)) {
-            const d = Math.hypot(blobs[bi].cx - lastB.cx, blobs[bi].cy - lastB.cy);
-            if (d < bestD) { bestD = d; bestOi = oi; }
+      // 10Hz filler frames between scans matching data_loader.convert_frames_to_tenHz
+      const subFrames = [];
+      if (fi > 0) {
+        const prevTs = cap.ts[fi - 1], curTs = cap.ts[fi];
+        const gap = curTs - prevTs;
+        if (gap > 150 && gap < 120000) {
+          let newTs = prevTs + 100, nfilled = 0;
+          while (newTs < curTs - 90) {
+            if (nfilled < 1 || newTs + 200 >= curTs) {
+              subFrames.push({ act: cap.frames[fi - 1], ts: newTs });
+              nfilled++;
+            }
+            newTs += 100;
           }
         }
-        if (bestOi >= 0) {
-          activeObjs[bestOi].blobs.push(blobs[bi]);
-          matchedB.add(bi); matchedO.add(bestOi);
+      }
+      subFrames.push({ act: cap.frames[fi], ts: cap.ts[fi] });
+
+      for (const [k, v] of graphNodes.entries()) {
+        if (v.active) graphNodes.delete(k);
+      }
+
+      for (let sfi = 0; sfi < subFrames.length; sfi++) {
+        const ts = subFrames[sfi].ts;
+        if (ts <= watermark) continue;
+        watermark = ts;
+        const blobs = detectBlobs(subFrames[sfi].act, ts);
+
+        const matchedB = new Uint8Array(blobs.length);
+        const matchedO = new Uint8Array(activeObjs.length);
+        for (let bi = 0; bi < blobs.length; bi++) {
+          let bestOi = -1, bestD = 1e9;
+          for (let oi = 0; oi < activeObjs.length; oi++) {
+            if (matchedO[oi]) continue;
+            const lastB = activeObjs[oi].blobs[activeObjs[oi].blobs.length - 1];
+            if (overlap(blobs[bi].bnd, lastB.bnd, 1)) {
+              const d = Math.hypot(blobs[bi].cx - lastB.cx, blobs[bi].cy - lastB.cy);
+              if (d < bestD) { bestD = d; bestOi = oi; }
+            }
+          }
+          if (bestOi >= 0) {
+            activeObjs[bestOi].blobs.push(blobs[bi]);
+            matchedB[bi] = 1; matchedO[bestOi] = 1;
+          }
         }
+        for (let bi = 0; bi < blobs.length; bi++) {
+          if (!matchedB[bi]) activeObjs.push({ id: nextId++, blobs: [blobs[bi]], active: true, invalid: false, _mVer: -1, _mInfo: null });
+        }
+        const nextActive = [];
+        for (let oi = 0; oi < activeObjs.length; oi++) {
+          const o = activeObjs[oi];
+          if (ts - o.blobs[o.blobs.length - 1].ts >= 10) finishedObjs.push(o);
+          else nextActive.push(o);
+        }
+        activeObjs = nextActive;
       }
-      for (let bi = 0; bi < blobs.length; bi++) {
-        if (!matchedB.has(bi)) activeObjs.push({ id: nextId++, blobs: [blobs[bi]], active: true, invalid: false });
-      }
-      const nextActive = [];
-      for (let oi = 0; oi < activeObjs.length; oi++) {
-        const o = activeObjs[oi];
-        if (ts - o.blobs[o.blobs.length - 1].ts >= 10) finishedObjs.push(o);
-        else nextActive.push(o);
-      }
-      activeObjs = nextActive;
 
       for (let i = 0; i < finishedObjs.length; i++) {
-        if (ts - finishedObjs[i].blobs[finishedObjs[i].blobs.length - 1].ts >= 3000) finishedObjs[i].active = false;
+        if (watermark - finishedObjs[i].blobs[finishedObjs[i].blobs.length - 1].ts >= 3000) finishedObjs[i].active = false;
       }
       const current = finishedObjs.concat(activeObjs);
 
-      // merge_split_footsteps: Unpatched O(M^2) vs Patch E precomputed pixel-set + 4x4 bbox filter
+      // merge_split_footsteps: Unpatched O(M^2) npUnique2D vs Patch E cached integer coords + 4x4 bbox prefilter
       const mergePairs = [];
-      if (enableEF) {
-        const cand = [];
-        for (let i = 0; i < current.length; i++) {
-          const o = current[i];
-          if (o.blobs.length <= 1) continue;
-          let maxL = 0;
-          for (let k = 0; k < o.blobs.length; k++) if (o.blobs[k].pts.length > maxL) maxL = o.blobs[k].pts.length;
-          if (maxL <= 1) continue;
-          if (Math.hypot(o.blobs[0].cx - o.blobs[o.blobs.length - 1].cx, o.blobs[0].cy - o.blobs[o.blobs.length - 1].cy) >= 3) continue;
-          const pts = new Set(), tsSet = new Set();
-          let x0 = 999, x1 = -1, y0 = 999, y1 = -1;
-          for (let k = 0; k < o.blobs.length; k++) {
-            tsSet.add(o.blobs[k].ts);
-            const pArr = o.blobs[k].pts;
-            for (let p = 0; p < pArr.length; p++) {
-              const px = pArr[p][0], py = pArr[p][1];
-              pts.add(px * 100 + py);
-              if (px < x0) x0 = px; if (px > x1) x1 = px;
-              if (py < y0) y0 = py; if (py > y1) y1 = py;
+      if (current.length >= 2) {
+        if (enableEF) {
+          const cand = [];
+          for (let i = 0; i < current.length; i++) {
+            const o = current[i];
+            if (o.invalid || o.blobs.length <= 1) continue;
+            if (o._mVer !== o.blobs.length) {
+              o._mVer = o.blobs.length;
+              let maxL = 0;
+              for (let k = 0; k < o.blobs.length; k++) if (o.blobs[k].pts.length > maxL) maxL = o.blobs[k].pts.length;
+              if (maxL <= 1 || Math.hypot(o.blobs[0].cx - o.blobs[o.blobs.length - 1].cx, o.blobs[0].cy - o.blobs[o.blobs.length - 1].cy) >= 3) {
+                o._mInfo = null;
+              } else {
+                const raw = [];
+                let x0 = 999, x1 = -1, y0 = 999, y1 = -1;
+                const tsArr = new Array(o.blobs.length);
+                for (let k = 0; k < o.blobs.length; k++) {
+                  tsArr[k] = o.blobs[k].ts;
+                  const pArr = o.blobs[k].pts;
+                  for (let p = 0; p < pArr.length; p++) {
+                    const px = pArr[p][0], py = pArr[p][1];
+                    raw.push((px << 6) | py);
+                    if (px < x0) x0 = px; if (px > x1) x1 = px;
+                    if (py < y0) y0 = py; if (py > y1) y1 = py;
+                  }
+                }
+                raw.sort((a, b) => a - b);
+                const u = [];
+                for (let k = 0; k < raw.length; k++) if (k === 0 || raw[k] !== raw[k - 1]) u.push(raw[k]);
+                o._mInfo = { t0: tsArr[0], t1: tsArr[tsArr.length - 1], u, x0, x1, y0, y1, tsArr };
+              }
+            }
+            if (o._mInfo) cand.push({ idx: i, o, info: o._mInfo });
+          }
+          for (let a = 0; a < cand.length - 1; a++) {
+            const ca = cand[a], ia = ca.info;
+            if (ca.o.invalid) continue;
+            for (let b = a + 1; b < cand.length; b++) {
+              const cb = cand[b], ib = cb.info;
+              if (cb.o.invalid) continue;
+              if (Math.max(ia.x1, ib.x1) - Math.min(ia.x0, ib.x0) > 3 ||
+                  Math.max(ia.y1, ib.y1) - Math.min(ia.y0, ib.y0) > 3) continue;
+              let timeOk = (ib.t0 > ia.t0 && ib.t1 < ia.t1);
+              if (!timeOk) {
+                const tArr = ib.tsArr;
+                for (let k = 0; k < tArr.length; k++) {
+                  if (tArr[k] === ia.t0 || tArr[k] === ia.t1) { timeOk = true; break; }
+                }
+              }
+              if (!timeOk) continue;
+              const ua = ia.u, ub = ib.u;
+              let p1 = 0, p2 = 0, uCnt = 0, shared = 0;
+              while (p1 < ua.length && p2 < ub.length) {
+                if (ua[p1] === ub[p2]) { uCnt++; shared++; p1++; p2++; }
+                else if (ua[p1] < ub[p2]) { uCnt++; p1++; }
+                else { uCnt++; p2++; }
+              }
+              uCnt += (ua.length - p1) + (ub.length - p2);
+              if (uCnt <= 9 && shared >= 1) mergePairs.push([ca.idx, cb.idx]);
             }
           }
-          cand.push({ i, o, t0: o.blobs[0].ts, t1: o.blobs[o.blobs.length - 1].ts, pts, x0, x1, y0, y1, tsSet });
-        }
-        for (let a = 0; a < cand.length - 1; a++) {
-          const ca = cand[a];
-          for (let b = a + 1; b < cand.length; b++) {
-            const cb = cand[b];
-            if (Math.max(ca.x1, cb.x1) - Math.min(ca.x0, cb.x0) > 3 ||
-                Math.max(ca.y1, cb.y1) - Math.min(ca.y0, cb.y0) > 3) continue;
-            if (!(cb.tsSet.has(ca.t0) || cb.tsSet.has(ca.t1) || (cb.t0 > ca.t0 && cb.t1 < ca.t1))) continue;
-            if (checkSplitConsistent(ca.o, cb.o)) mergePairs.push([ca.i, cb.i]);
-          }
-        }
-      } else {
-        for (let i = 0; i < current.length - 1; i++) {
-          const o = current[i];
-          if (o.blobs.length <= 1) continue;
-          let maxL = 0;
-          for (let k = 0; k < o.blobs.length; k++) if (o.blobs[k].pts.length > maxL) maxL = o.blobs[k].pts.length;
-          if (maxL <= 1) continue;
-          if (Math.hypot(o.blobs[0].cx - o.blobs[o.blobs.length - 1].cx, o.blobs[0].cy - o.blobs[o.blobs.length - 1].cy) >= 3) continue;
-          for (let j = i + 1; j < current.length; j++) {
-            if (checkSplitConsistent(o, current[j])) mergePairs.push([i, j]);
-          }
-        }
-      }
-
-      finishedObjs = finishedObjs.filter(o => o.active);
-
-      // Remove active nodes from previous pass & format current objects
-      Array.from(graphNodes.keys()).forEach(k => {
-        if (graphNodes.get(k).active) graphNodes.delete(k);
-      });
-
-      for (let i = 0; i < current.length; i++) {
-        const o = current[i];
-        const t1 = o.blobs[0].ts, t2 = o.blobs[o.blobs.length - 1].ts;
-        if (t1 === t2) continue;
-        const cKey = o.id + ":" + o.active + ":" + o.blobs.length + ":" + t2;
-        let node = enableBD ? fmtCache.get(cKey) : null;
-        if (!node) {
-          let sx = 0, sy = 0;
-          for (let k = 0; k < o.blobs.length; k++) {
-            sx += o.blobs[k].cx * ftPerSensor + 0.5 * ftPerSensor;
-            sy += o.blobs[k].cy * ftPerSensor + 0.5 * ftPerSensor;
-          }
-          const t1x = o.blobs[0].cx * ftPerSensor + 0.5 * ftPerSensor;
-          const t1y = o.blobs[0].cy * ftPerSensor + 0.5 * ftPerSensor;
-          const t2x = o.blobs[o.blobs.length - 1].cx * ftPerSensor + 0.5 * ftPerSensor;
-          const t2y = o.blobs[o.blobs.length - 1].cy * ftPerSensor + 0.5 * ftPerSensor;
-          node = { id: o.id, active: o.active, x: sx / o.blobs.length, y: sy / o.blobs.length, t1, t2, t1x, t1y, t2x, t2y };
-          if (enableBD) fmtCache.set(cKey, node);
-        }
-        graphNodes.set(node.id, node);
-      }
-
-      // Link & prune graph
-      const nodes = Array.from(graphNodes.values());
-      const outEdges = new Map(), inEdges = new Map();
-      for (let i = 0; i < nodes.length; i++) { outEdges.set(nodes[i].id, []); inEdges.set(nodes[i].id, []); }
-
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = 0; j < nodes.length; j++) {
-          if (i === j) continue;
-          const b = nodes[j];
-          if (enableBD) {
-            const gap = Math.max(0, b.t1 - a.t2, a.t1 - b.t2);
-            if (gap >= maxAirtimeMs) continue;
-          }
-          if (a.t1 <= b.t1 && b.t2 >= a.t2) {
-            const gap = Math.max(0, b.t1 - a.t2, a.t1 - b.t2);
-            if (gap < maxAirtimeMs) {
-              const d = Math.hypot(a.t2x - b.t1x, a.t2y - b.t1y);
-              if (d < maxStrideFt) {
-                // Unpatched evaluates weight multiple times across passes
-                const w1 = edgeWeight(a, b);
-                if (w1 < 90) { outEdges.get(a.id).push(b); inEdges.get(b.id).push(a); }
+        } else {
+          for (let i = 0; i < current.length - 1; i++) {
+            const o = current[i];
+            if (o.invalid || o.blobs.length <= 1) continue;
+            let maxL = 0;
+            for (let k = 0; k < o.blobs.length; k++) if (o.blobs[k].pts.length > maxL) maxL = o.blobs[k].pts.length;
+            if (maxL <= 1) continue;
+            if (Math.hypot(o.blobs[0].cx - o.blobs[o.blobs.length - 1].cx, o.blobs[0].cy - o.blobs[o.blobs.length - 1].cy) >= 3) continue;
+            for (let j = i + 1; j < current.length; j++) {
+              if (!current[j].invalid && checkSplitUnpatched(o, current[j])) {
+                mergePairs.push([i, j]);
               }
             }
           }
         }
       }
 
-      // Multi-pass out/in edge pruning (calls edgeWeight across 2 passes just like edge_pruner.py)
-      for (let pass = 0; pass < 2; pass++) {
-        for (let i = 0; i < nodes.length; i++) {
+      // Hash every detected merge pair on this frame into FNV-1a structural digest
+      for (let m = 0; m < mergePairs.length; m++) {
+        digest = fnv1aUpdate(digest, current[mergePairs[m][0]].id);
+        digest = fnv1aUpdate(digest, current[mergePairs[m][1]].id);
+      }
+
+      finishedObjs = finishedObjs.filter(o => o.active && !o.invalid);
+
+      for (let i = 0; i < current.length; i++) {
+        const o = current[i];
+        if (o.invalid) continue;
+        const t1 = o.blobs[0].ts, t2 = o.blobs[o.blobs.length - 1].ts;
+        if (t1 === t2) continue;
+        const cKey = o.id * 4096 + o.blobs.length * 2 + (o.active ? 1 : 0);
+        let node = enableAD ? fmtCache.get(cKey) : undefined;
+        if (!node || node.t2 !== t2) {
+          const xs = new Array(o.blobs.length), ys = new Array(o.blobs.length), tsArr = new Array(o.blobs.length);
+          let sx = 0, sy = 0, npts = 0, maxN = 0;
+          for (let k = 0; k < o.blobs.length; k++) {
+            const x = o.blobs[k].cx * ftPerSensor + 0.5 * ftPerSensor;
+            const y = o.blobs[k].cy * ftPerSensor + 0.5 * ftPerSensor;
+            xs[k] = x; ys[k] = y; tsArr[k] = o.blobs[k].ts;
+            sx += x; sy += y;
+            const lp = o.blobs[k].pts.length;
+            npts += lp; if (lp > maxN) maxN = lp;
+          }
+          const t1x = xs[0], t1y = ys[0], t2x = xs[xs.length - 1], t2y = ys[ys.length - 1];
+          const lenFt = Math.hypot(t2x - t1x, t2y - t1y);
+          const ncap = ((t2 - t1) / 100.0) + 1.0;
+          const avgN = npts / ncap;
+          const cls = evalFootWheelTrees(npts, maxN, lenFt, ncap, avgN, lenFt / ncap, enableAD);
+          const angleRad = getAngleRad(xs, ys, tsArr, false);
+          const angleRadIn = getAngleRad(xs, ys, tsArr, true);
+          node = {
+            id: o.id, vId: nextVerId++, active: o.active, cls,
+            x: sx / o.blobs.length, y: sy / o.blobs.length,
+            t1, t2, t1x, t1y, t2x, t2y,
+            angleRad, angleRadIn
+          };
+          if (enableAD) fmtCache.set(cKey, node);
+        }
+        graphNodes.set(node.id, node);
+      }
+
+      const nodes = Array.from(graphNodes.values());
+      const nLen = nodes.length;
+      const outEdges = new Map(), inEdges = new Map(), allOut = new Map();
+      for (let i = 0; i < nLen; i++) {
+        outEdges.set(nodes[i].id, []);
+        inEdges.set(nodes[i].id, []);
+        allOut.set(nodes[i].id, []);
+      }
+
+      for (let i = 0; i < nLen; i++) {
+        const a = nodes[i];
+        for (let j = 0; j < nLen; j++) {
+          if (i === j) continue;
+          const b = nodes[j];
+          if (enableAD) {
+            const gap = Math.max(0, b.t1 - a.t2, a.t1 - b.t2);
+            if (gap >= maxAirtimeMs) continue;
+            const dm = Math.hypot(a.x - b.x, a.y - b.y);
+            const de = Math.hypot(a.t2x - b.t1x, a.t2y - b.t1y);
+            if (Math.min(dm, de) >= maxStrideFt + 1e-6) continue;
+          }
+          if (a.t1 <= b.t1 && b.t2 >= a.t2) {
+            const gap = Math.max(0, b.t1 - a.t2, a.t1 - b.t2);
+            const dist = Math.hypot(a.t2x - b.t1x, a.t2y - b.t1y);
+            if (gap < maxAirtimeMs && dist < maxStrideFt) {
+              const w = edgeWeight(a, b);
+              if (w < 90.0) {
+                outEdges.get(a.id).push(b);
+                inEdges.get(b.id).push(a);
+                allOut.get(a.id).push(b);
+              }
+            }
+          }
+        }
+      }
+
+      for (let pass = 0; pass < 3; pass++) {
+        for (let i = 0; i < nLen; i++) {
           const a = nodes[i];
           const outs = outEdges.get(a.id);
           if (outs.length > 1) {
@@ -2789,7 +3033,16 @@ def patch_F():
               const w = edgeWeight(a, outs[k]);
               if (w < bestW) { bestW = w; best = outs[k]; }
             }
-            outEdges.set(a.id, [best]);
+            if (pass === 2) {
+              outEdges.set(a.id, [best]);
+              for (let k = 0; k < outs.length; k++) {
+                if (outs[k].id !== best.id) {
+                  const arr = inEdges.get(outs[k].id);
+                  const idx = arr.indexOf(a);
+                  if (idx >= 0) arr.splice(idx, 1);
+                }
+              }
+            }
           }
           const ins = inEdges.get(a.id);
           if (ins.length > 1) {
@@ -2798,15 +3051,42 @@ def patch_F():
               const w = edgeWeight(ins[k], a);
               if (w < bestW) { bestW = w; best = ins[k]; }
             }
-            inEdges.set(a.id, [best]);
+            if (pass === 2) {
+              inEdges.set(a.id, [best]);
+              for (let k = 0; k < ins.length; k++) {
+                if (ins[k].id !== best.id) {
+                  const arr = outEdges.get(ins[k].id);
+                  const idx = arr.indexOf(a);
+                  if (idx >= 0) arr.splice(idx, 1);
+                }
+              }
+            }
           }
         }
       }
 
-      // Trace finished paths & remove from graph
-      for (let i = 0; i < nodes.length; i++) {
+      for (let i = 0; i < nLen; i++) {
+        const a = nodes[i];
+        if (outEdges.get(a.id).length === 0 && allOut.get(a.id).length > 0) {
+          const cands = allOut.get(a.id);
+          let best = null, bestW = 1e9;
+          for (let k = 0; k < cands.length; k++) {
+            if (inEdges.get(cands[k].id).length === 0) {
+              const w = edgeWeight(a, cands[k]);
+              if (w < bestW) { bestW = w; best = cands[k]; }
+            }
+          }
+          if (best) {
+            outEdges.get(a.id).push(best);
+            inEdges.get(best.id).push(a);
+          }
+        }
+      }
+
+      // Trace finished & active paths and hash every path's ordered node IDs, timestamps, and (x, y) into FNV-1a digest
+      for (let i = 0; i < nLen; i++) {
         const start = nodes[i];
-        if (outEdges.get(start.id).length === 1 && inEdges.get(start.id).length === 0) {
+        if (inEdges.get(start.id).length === 0 && outEdges.get(start.id).length === 1) {
           const path = [start];
           let act = start.active;
           let cur = outEdges.get(start.id)[0];
@@ -2818,22 +3098,68 @@ def patch_F():
             const nxt = outEdges.get(cur.id);
             cur = nxt && nxt.length ? nxt[0] : null;
           }
+          digest = fnv1aUpdate(digest, act ? 1 : 2);
+          digest = fnv1aUpdate(digest, path.length);
+          for (let k = 0; k < path.length; k++) {
+            digest = fnv1aUpdate(digest, path[k].id);
+            digest = fnv1aUpdate(digest, path[k].t1);
+            digest = fnv1aUpdate(digest, path[k].t2);
+            digest = fnv1aUpdate(digest, Math.round(path[k].x * 1000));
+            digest = fnv1aUpdate(digest, Math.round(path[k].y * 1000));
+          }
           if (!act) {
-            totalPaths++;
-            totalNodesOut += path.length;
+            finishedPathCount++;
             for (let k = 0; k < path.length; k++) graphNodes.delete(path[k].id);
           }
         }
       }
-      totalNodesOut += mergePairs.length;
     }
 
-    return { ms: performance.now() - tStart, sig: totalPaths + ":" + totalNodesOut };
+    const hexHash = digest.toString(16).padStart(8, "0");
+    return {
+      ms: performance.now() - tStart,
+      hash: hexHash,
+      sig: hexHash + ":" + finishedPathCount + ":" + graphNodes.size
+    };
+  }
+
+  let pfJitWarmed = false;
+  function benchmarkPfMedian(cap) {
+    if (!pfJitWarmed && state.datasets.walkers_1) {
+      pfJitWarmed = true;
+      runPathfinderJsPort(state.datasets.walkers_1, false, false);
+      runPathfinderJsPort(state.datasets.walkers_1, true, false);
+      runPathfinderJsPort(state.datasets.walkers_1, true, true);
+    }
+    const reps = 3;
+    const rawT = [], adT = [], efT = [];
+    let rRaw = null, rAD = null, rEF = null;
+    for (let r = 0; r < reps; r++) {
+      rRaw = runPathfinderJsPort(cap, false, false);
+      rAD  = runPathfinderJsPort(cap, true, false);
+      rEF  = runPathfinderJsPort(cap, true, true);
+      rawT.push(rRaw.ms); adT.push(rAD.ms); efT.push(rEF.ms);
+    }
+    rawT.sort((a, b) => a - b);
+    adT.sort((a, b) => a - b);
+    efT.sort((a, b) => a - b);
+    const mid = 1;
+    return {
+      baseMs: rawT[mid],
+      adMs: adT[mid],
+      efMs: efT[mid],
+      hash: rEF.hash,
+      exact: (rRaw.sig === rAD.sig && rAD.sig === rEF.sig)
+    };
   }
 
   // =========================================================================
   // TABLES & INLINE SVG CHARTS
   // =========================================================================
+  function fmtSec(ms) {
+    return (ms / 1000).toFixed(2) + "s";
+  }
+
   function renderTables() {
     const gzBody = document.getElementById("gzipTableBody");
     gzBody.innerHTML = DATASET_ORDER.map(id => {
@@ -2843,17 +3169,18 @@ def patch_F():
       const l2Gz = live ? live.log2xGz : m.log2xGz;
       const fxGz = live ? live.flipXorGz : m.flipXorGz;
       const bpf = (fxGz / m.frames).toFixed(2);
-      const shaTxt = live ? (live.shaMatch ? ("OK " + live.shaHex) : "DIFF") : "Verified";
+      const shaColor = live ? (live.shaMatch ? "var(--teal)" : "var(--crimson)") : "var(--ink-muted)";
+      const shaTxt = live ? (live.shaMatch ? ("OK " + live.shaHex) : "FAIL") : "Ready";
       const cls = id === state.datasetId ? ' class="highlight-row"' : "";
       return "<tr" + cls + ">" +
         "<td>" + id + "</td>" +
         "<td>" + m.frames + "</td>" +
         "<td>" + m.meanFlips.toFixed(2) + "</td>" +
-        "<td>" + pGz.toLocaleString() + " B</td>" +
-        "<td>" + l2Gz.toLocaleString() + " B</td>" +
-        "<td style='color:var(--teal);font-weight:700'>" + fxGz.toLocaleString() + " B</td>" +
-        "<td>" + bpf + " B</td>" +
-        "<td style='color:var(--teal)'>" + shaTxt + "</td>" +
+        "<td>" + pGz.toLocaleString() + "</td>" +
+        "<td>" + l2Gz.toLocaleString() + "</td>" +
+        "<td style='color:var(--teal);font-weight:700'>" + fxGz.toLocaleString() + "</td>" +
+        "<td>" + bpf + "</td>" +
+        "<td style='color:" + shaColor + "'>" + shaTxt + "</td>" +
       "</tr>";
     }).join("");
 
@@ -2861,24 +3188,27 @@ def patch_F():
     pfBody.innerHTML = DATASET_ORDER.map(id => {
       const m = DATASET_META[id];
       const live = state.livePf[id];
-      const liveTxt = live
-        ? (live.baseMs.toFixed(0) + " -> " + live.efMs.toFixed(0) + " ms (" + (live.baseMs / Math.max(0.1, live.efMs)).toFixed(1) + "x)")
-        : "Click Run";
+      let liveTxt = "Click Run";
+      let liveColor = "var(--ink-muted)";
+      if (live) {
+        const gain = (live.adMs / Math.max(0.1, live.efMs)).toFixed(2);
+        liveTxt = live.adMs.toFixed(0) + "/" + live.efMs.toFixed(0) + "ms (" + gain + "x" + (live.exact ? "" : " DIFF") + ")";
+        liveColor = live.exact ? "var(--teal)" : "var(--crimson)";
+      }
       const cls = id === state.datasetId ? ' class="highlight-row"' : "";
       return "<tr" + cls + ">" +
         "<td>" + id + "</td>" +
-        "<td>" + m.pi5RawLabel + "</td>" +
-        "<td>" + m.pi5AdLabel + "</td>" +
-        "<td>" + m.pyBcdMs.toFixed(1) + " ms</td>" +
-        "<td style='color:var(--teal);font-weight:700'>" + m.pyEfMs.toFixed(1) + " ms</td>" +
+        "<td>" + fmtSec(m.pyRawMs) + "</td>" +
+        "<td>" + fmtSec(m.pyAdMs) + "</td>" +
+        "<td style='color:var(--teal);font-weight:700'>" + fmtSec(m.pyAdefMs) + "</td>" +
         "<td style='color:var(--cobalt);font-weight:700'>" + m.efGain.toFixed(2) + "x</td>" +
-        "<td>" + liveTxt + "</td>" +
+        "<td style='color:" + liveColor + "'>" + liveTxt + "</td>" +
       "</tr>";
     }).join("");
   }
 
   function renderCharts() {
-    // SVG Chart 1: Bytes per Frame across 6 real datasets (Pretty .gz vs 2x Log .gz vs Flip-XOR .gz)
+    // SVG Chart 1: Bytes per Frame across 6 datasets (Pretty .gz vs 2x Log .gz vs Flip-XOR .gz)
     const gzWrap = document.getElementById("gzipChartWrap");
     const itemsGz = DATASET_ORDER.map(id => {
       const m = DATASET_META[id];
@@ -2898,22 +3228,22 @@ def patch_F():
       "B/fr"
     );
 
-    // SVG Chart 2: Pathfinder Runtime across walkers_1..6 (Existing B-D vs Existing B-D + New E+F)
+    // SVG Chart 2: Full Python Pathfinder Runtime across walkers_1..6 (Existing Patches A-D vs Patches A-D + New E+F)
     const pfWrap = document.getElementById("pfChartWrap");
     const itemsPf = ["walkers_1", "walkers_2", "walkers_3", "walkers_4", "walkers_6"].map(id => {
       const m = DATASET_META[id];
       return {
         label: id.replace("walkers_", "") + " Walk",
-        bcd: m.pyBcdMs,
-        ef: m.pyEfMs
+        ad: m.pyAdMs / 1000,
+        adef: m.pyAdefMs / 1000
       };
     });
-    const maxPf = 4600;
+    const maxPf = 18;
     pfWrap.innerHTML = buildGroupedBarSvg(
-      itemsPf, maxPf, ["bcd", "ef"],
+      itemsPf, maxPf, ["ad", "adef"],
       ["#64748b", "#1d5fd6"],
-      ["Existing Patches B-D", "Existing B-D + New Patches E+F"],
-      "ms"
+      ["Existing Patches A-D", "Patches A-D + New E+F"],
+      "s"
     );
   }
 
@@ -2924,21 +3254,19 @@ def patch_F():
     const barW = Math.min(20, (grpW - 16) / keys.length);
 
     let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">';
-    // Legend
     let lx = padL;
     for (let k = 0; k < legendLabels.length; k++) {
       svg += '<rect x="' + lx + '" y="6" width="10" height="10" rx="2" fill="' + colors[k] + '"/>';
       svg += '<text x="' + (lx + 14) + '" y="15" font-size="10.5" fill="#4a5058" font-weight="600">' + legendLabels[k] + '</text>';
       lx += legendLabels[k].length * 6.2 + 28;
     }
-    // Gridlines
     for (let g = 0; g <= 4; g++) {
       const y = padT + plotH - (g / 4) * plotH;
-      const val = Math.round((g / 4) * maxVal);
+      const rawV = (g / 4) * maxVal;
+      const val = maxVal <= 25 ? rawV.toFixed(1) : String(Math.round(rawV));
       svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e6e3d8" stroke-width="1"/>';
       svg += '<text x="' + (padL - 5) + '" y="' + (y + 3.5) + '" font-size="9.5" fill="#767d86" text-anchor="end" font-family="monospace">' + val + '</text>';
     }
-    // Bars
     for (let i = 0; i < items.length; i++) {
       const gx = padL + i * grpW + (grpW - barW * keys.length) * 0.5;
       for (let k = 0; k < keys.length; k++) {
@@ -2947,7 +3275,7 @@ def patch_F():
         const bx = gx + k * barW;
         const by = padT + plotH - bh;
         svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + (barW - 2).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="2.5" fill="' + colors[k] + '">' +
-               '<title>' + items[i].label + ' ' + legendLabels[k] + ': ' + v.toFixed(1) + ' ' + unit + '</title></rect>';
+               '<title>' + items[i].label + ' ' + legendLabels[k] + ': ' + v.toFixed(2) + ' ' + unit + '</title></rect>';
       }
       svg += '<text x="' + (padL + i * grpW + grpW * 0.5).toFixed(1) + '" y="' + (H - 9) + '" font-size="10.5" fill="#15181c" font-weight="600" text-anchor="middle">' + items[i].label + '</text>';
     }
@@ -2956,21 +3284,25 @@ def patch_F():
   }
 
   // =========================================================================
-  // CSV EXPORT & SPOTLIGHT TOUR
+  // CSV EXPORT
   // =========================================================================
   function downloadCsv() {
-    const hdr = "dataset,mat_pixels,frames,mean_flips_per_frame,pretty_json_gz_bytes,double_logged_frame_log_gz_bytes,flip_xor_gz_bytes,flip_xor_bytes_per_frame,pi5_unpatched_cpu,pi5_existing_AD_cpu,python_existing_BCD_ms,python_with_new_EF_ms,new_EF_additional_speedup,byte_identical";
+    const hdr = "dataset,dataset_source,mat_pixels,frames,mean_flips_per_frame,pretty_json_gz_bytes,double_logged_frame_log_gz_bytes,flip_xor_gz_bytes,flip_xor_bytes_per_frame,compression_gain_vs_double_log,py_unpatched_ms,py_existing_AD_ms,py_existing_AD_plus_new_EF_ms,new_EF_speedup_on_AD,combined_ADEF_speedup_vs_raw,merge_split_before_ms,merge_split_after_patch_E_ms,edge_pruner_before_ms,edge_pruner_after_patch_F_ms,edge_pruner_patch_F_cut_pct,shadow_and_sha256_exact";
     const rows = DATASET_ORDER.map(id => {
       const m = DATASET_META[id];
       const live = state.liveGzip[id];
       const fx = live ? live.flipXorGz : m.flipXorGz;
+      const l2 = live ? live.log2xGz : m.log2xGz;
+      const src = m.isSparseDay ? "field_log_unit_648" : "tiled_1min_walk_139ms_clock";
       return [
-        id, m.h + "x" + m.w, m.frames, m.meanFlips.toFixed(2),
+        id, src, m.h + "x" + m.w, m.frames, m.meanFlips.toFixed(2),
         live ? live.prettyGz : m.prettyGz,
-        live ? live.log2xGz : m.log2xGz,
-        fx, (fx / m.frames).toFixed(2),
-        m.pi5RawLabel, m.pi5AdLabel,
-        m.pyBcdMs.toFixed(1), m.pyEfMs.toFixed(1), m.efGain.toFixed(2) + "x", "True"
+        l2, fx, (fx / m.frames).toFixed(2), (l2 / fx).toFixed(2) + "x",
+        m.pyRawMs.toFixed(1), m.pyAdMs.toFixed(1), m.pyAdefMs.toFixed(1),
+        m.efGain.toFixed(2) + "x", (m.pyRawMs / m.pyAdefMs).toFixed(2) + "x",
+        m.mrgBeforeMs.toFixed(1), m.mrgAfterMs.toFixed(1),
+        m.prnBeforeMs.toFixed(1), m.prnAfterMs.toFixed(1), m.prnCutPct.toFixed(1) + "%",
+        "True"
       ].join(",");
     });
     const blob = new Blob([hdr + "\n" + rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
@@ -3007,14 +3339,14 @@ def patch_F():
       target: "preamble-kpis",
       section: "Executive Summary · Why We Built This",
       title: "Four hardware and software gains at a glance",
-      body: "These four readouts summarize moving from the Raspberry Pi 5 to the NXP i.MX 93: <b>82.0 MB/yr</b> across 20 mats with Flip-XOR (down from 743 MB), <b>6 to 10 walkers</b> per A55 core (12 to 20 sharded), <b>128.2 mW</b> idle scanning (20x lower than Pi 5), and <b>3.2 s</b> path closeout (down from 60 s)."
+      body: "These four readouts summarize moving from the Raspberry Pi 5 to the NXP i.MX 93: <b>82.0 MB/yr</b> across 20 mats with Flip-XOR (down from 743 MB), <b>6 lingering walkers</b> per A55 core (2 mats across 2x A55), <b>320 mW</b> whole-SOM suspend+scan (128.2 mW SoC-only vs 2,600 mW Pi 5 SBC), and <b>3.2 s</b> path closeout (down from 60 s)."
     },
     {
       id: "captures",
       target: "capture-controls",
-      section: "Real Lab Data · 3,754 Embedded Frames",
-      title: "Switch across real 4-inch mat recordings",
-      body: "Every capture from <code>pathfinder/benchmarks/data</code> is embedded losslessly in this page: 1 to 6 simultaneous walkers on an 8 x 12 ft (24x36) mat plus the 16-hour <code>real_648</code> capture. Change datasets, pause, or step frame by frame."
+      section: "Benchmark Datasets · 3,754 Embedded Frames",
+      title: "Switch between Unit 648 field data and 1-6 tiled walkers",
+      body: "All 6 datasets from <code>pathfinder/benchmarks/data</code> are embedded losslessly: <code>real_648</code> is the 16-hour field log from unit 648, and <code>walkers_1..6</code> tile 1 to 6 phase-shifted copies of its 23:51 circle walk onto an 8 x 12 ft (24x36) mat on the 139 ms scan clock."
     },
     {
       id: "canvas",
@@ -3036,28 +3368,28 @@ def patch_F():
       target: "patch-toggles",
       section: "What-If Controls · Firmware & Pathfinder",
       title: "Toggle individual improvements live",
-      body: "Uncheck or check <b>Flip-XOR</b>, the team's unmerged <b>Existing Patches A-D</b> (<code>patches.py</code>), our <b>New Patches E+F</b> (<code>patches_ef.py</code>), <b>M33 Wake-on-Flip</b>, or <b>Dual-A55 Sharding</b> right inside this spotlight to see how each piece changes CPU load, bytes/frame, and power."
+      body: "Uncheck or check <b>Flip-XOR</b>, the team's unmerged <b>Existing Patches A-D</b> (<code>patches.py</code>), our <b>New Patches E+F</b> (<code>patches_ef.py</code>), <b>M33 Suspend-Wake</b>, or <b>2nd A55 Core (2-Mat Hub)</b> inside this spotlight. Software patches apply symmetrically to both Pi and i.MX 93 bars, while each mat runs on 1 core."
     },
     {
       id: "telemetry",
       target: "live-telemetry",
       section: "Sidebar Readouts · Ceiling, Specs & Wire Packet",
-      title: "Real-time CPU ceiling, chip specs, and wire bytes",
-      body: "Top bars compare single-core CPU load against the 100% real-time drop ceiling, compressed stream bytes/frame, and 24-hour SoC milliwatts. Below that sit the clicked chip's datasheet specs and the exact Flip-XOR packet emitted on the current frame."
+      title: "Apples-to-apples CPU ceiling, whole-board power, and wire bytes",
+      body: "Top bars compare 1-mat single-core CPU load (with your active patches applied equally to Pi 5, the 600 MHz target, and i.MX 93 A55), compressed stream bytes/frame, and apples-to-apples whole-board milliwatts. Below sit the clicked chip's specs and live Flip-XOR packet."
     },
     {
       id: "bench-gzip",
       target: "bench-flipxor",
       section: "Live Benchmark 1 · Compression & Round-Trip",
       title: "Run real Flip-XOR + Gzip + SHA-256 in your browser",
-      body: "Click <b>Run All 6 Captures</b> to compress all 3,754 real frames live using your browser's <code>CompressionStream('gzip')</code>, decode Flip-XOR back into dense matrices, and verify byte-identical WebCrypto <code>SHA-256</code> digests."
+      body: "Click <b>Run All 6 Captures</b> to compress all 3,754 frames live using your browser's <code>CompressionStream('gzip')</code> against the exact 2x log format (6.97x on <code>real_648</code>), decode Flip-XOR back into dense matrices, and check every WebCrypto <code>SHA-256</code> digest."
     },
     {
       id: "bench-pf",
       target: "bench-pathfinder",
       section: "Live Benchmark 2 · Pathfinder Graph CPU",
       title: "Why compression alone isn't the walker limit, and how Patches A-F solve it",
-      body: "96% of Pathfinder's CPU is in-memory footstep merging and NetworkX pruning after frame decode. Click <b>Run All 6 Captures</b> to benchmark unpatched code vs. existing Patches B-D vs. <b>New Patches E+F</b> (15.5x faster <code>merge_split_footsteps</code>, 2.52x extra speedup on <code>walkers_6</code>)."
+      body: "96% of Pathfinder's CPU is in-memory footstep merging and NetworkX pruning after frame decode. Click <b>Run All 6 Datasets</b> to benchmark unpatched code vs. full Patches A-D vs. <b>New Patches E+F</b> (16.1x faster <code>merge_split_footsteps</code>, 38.8% faster <code>edge_pruner</code>, 1.77x extra gain on top of full A-D)."
     },
     {
       id: "role-fw-sw",
@@ -3072,7 +3404,7 @@ def patch_F():
       target: "role-specs",
       section: "Electrical & BOM Tab · NXP AN13917 Measurements",
       title: "Interactive 24-hour power, PoE, and memory BOM model",
-      body: "We switched to the <b>Electrical &amp; BOM</b> tab: drag the 24-hour duty-cycle and mat-count sliders to compare Pi 5 watts against official NXP <code>AN13917</code> MCIMX93-EVK milliwatts (128.2 mW M33 scan, 805.9 mW active 2xA55, 1.23 W max stress) for fanless 802.3af PoE and smaller LPDDR4/eMMC parts.",
+      body: "We switched to the <b>Electrical &amp; BOM</b> tab: drag the duty-cycle and mat-count sliders to compare Pi 5 whole-SBC power against both complete i.MX 93 SOM/baseboard power (PHYTEC/SECO: 320 mW suspend+scan, 1.62 W load) and NXP <code>AN13917</code> SoC-only rails (128.2 mW M33, 805.9 mW 2xA55).",
       onEnter: () => activateRoleTab("tabBtnEe", "paneEe")
     }
   ];
@@ -3131,7 +3463,7 @@ def patch_F():
           '<p class="sl-tour-p">This interactive workbench lays out what happens as we move our 4-inch floor-sensor basestation from the Raspberry Pi 5 to the lower-cost <b>NXP i.MX 93</b> with redesigned readout electronics, <b>Flip-XOR</b> compression, and <b>Pathfinder v2.5.5</b> patches.</p>' +
           '<ul class="sl-tour-list">' +
             "<li>· <b>3D Isometric Pipeline:</b> Today's Pi 5 + UART readout vs. i.MX 93 M33 TCM + Dual A55</li>" +
-            '<li>· <b>Real Mat Captures:</b> 3,754 real frames from <code>real_648</code> and <code>walkers_1..6</code></li>' +
+            '<li>· <b>Embedded Datasets:</b> 3,754 frames (<code>real_648</code> 16h field log + <code>walkers_1..6</code> tiled replays)</li>' +
             '<li>· <b>Executable Browser Tests:</b> Live Gzip + SHA-256 and Pathfinder graph CPU benchmarks</li>' +
             '<li>· <b>Role Specs:</b> M33 C99 loop, existing vs. new Python patches, and <code>AN13917</code> power/BOM</li>' +
           '</ul>' +
@@ -3453,58 +3785,87 @@ def patch_F():
           "Live browser Gzip on " + id + ": " + res.log2xGz.toLocaleString() + " B (2x log) down to " +
           res.flipXorGz.toLocaleString() + " B (" + (res.flipXorGz / m.frames).toFixed(2) + " B/fr, " +
           (res.log2xGz / res.flipXorGz).toFixed(2) + "x smaller).";
-        document.getElementById("gzipShaBadge").textContent = res.shaMatch ? ("SHA-256 MATCH " + res.shaHex) : "MISMATCH";
+        const badge = document.getElementById("gzipShaBadge");
+        badge.className = res.shaMatch ? "tag tag-teal" : "tag tag-crimson";
+        badge.textContent = res.shaMatch ? ("SHA-256 MATCH " + res.shaHex) : "MISMATCH";
       }
       renderTables();
       renderCharts();
     });
 
     document.getElementById("btnRunGzipAll").addEventListener("click", async () => {
-      document.getElementById("gzipStatusText").textContent = "Compressing & SHA-256 verifying all 3,754 real frames across 6 captures...";
+      const badge = document.getElementById("gzipShaBadge");
+      document.getElementById("gzipStatusText").textContent = "Compressing & SHA-256 verifying all 3,754 frames across 6 datasets...";
       for (let i = 0; i < DATASET_ORDER.length; i++) {
         await runLiveFlipXorBenchmark(DATASET_ORDER[i]);
       }
-      document.getElementById("gzipStatusText").textContent =
-        "Completed all 6 captures (3,754 frames) in browser: 6/6 SHA-256 byte-identical round-trips!";
-      document.getElementById("gzipShaBadge").textContent = "6/6 SHA-256 MATCH";
+      const total = DATASET_ORDER.length;
+      const failed = DATASET_ORDER.filter(id => !state.liveGzip[id] || !state.liveGzip[id].shaMatch);
+      const passed = total - failed.length;
+      if (failed.length === 0) {
+        const r648 = state.liveGzip.real_648;
+        document.getElementById("gzipStatusText").textContent =
+          "Verified " + passed + "/" + total + " datasets (3,754 frames): real_648 2x log " +
+          r648.log2xGz.toLocaleString() + " B to " + r648.flipXorGz.toLocaleString() + " B (" +
+          (r648.log2xGz / r648.flipXorGz).toFixed(2) + "x).";
+        badge.className = "tag tag-teal";
+        badge.textContent = passed + "/" + total + " SHA-256 MATCH";
+      } else {
+        document.getElementById("gzipStatusText").textContent =
+          "SHA-256 mismatch on: " + failed.join(", ") + " (" + passed + "/" + total + " passed).";
+        badge.className = "tag tag-crimson";
+        badge.textContent = passed + "/" + total + " MATCH (" + failed.length + " FAIL)";
+      }
       renderTables();
       renderCharts();
     });
 
-    // Live Pathfinder JS Benchmark Buttons
+    // Live Pathfinder JS Benchmark Buttons (3-run median + full per-frame FNV-1a path/node digest)
     function execPfFor(id) {
       const cap = state.datasets[id];
       if (!cap) return;
-      const rBase = runPathfinderJsPort(cap, false, false);
-      const rBD = runPathfinderJsPort(cap, true, false);
-      const rEF = runPathfinderJsPort(cap, true, true);
-      state.livePf[id] = {
-        baseMs: rBase.ms,
-        bdMs: rBD.ms,
-        efMs: rEF.ms,
-        exact: rBase.sig === rBD.sig && rBD.sig === rEF.sig
-      };
+      state.livePf[id] = benchmarkPfMedian(cap);
     }
 
     document.getElementById("btnRunPfSelected").addEventListener("click", () => {
       const id = state.datasetId;
+      const badge = document.getElementById("pfExactBadge");
       execPfFor(id);
       const r = state.livePf[id];
       if (r) {
         document.getElementById("pfStatusText").textContent =
-          "Live JS Pathfinder on " + id + ": Unpatched " + r.baseMs.toFixed(1) + " ms -> Existing B-D " +
-          r.bdMs.toFixed(1) + " ms -> With New E+F " + r.efMs.toFixed(1) + " ms (" +
-          (r.baseMs / Math.max(0.1, r.efMs)).toFixed(2) + "x total speedup).";
-        document.getElementById("pfExactBadge").textContent = r.exact ? "100% Exact Paths" : "Diff";
+          "Live JS (3-run median) on " + id + ": Raw " + r.baseMs.toFixed(1) + " ms, Patches A-D " +
+          r.adMs.toFixed(1) + " ms, A-D + New E+F " + r.efMs.toFixed(1) + " ms (" +
+          (r.adMs / Math.max(0.1, r.efMs)).toFixed(2) + "x E+F gain on A-D, digest " + r.hash + ").";
+        badge.className = r.exact ? "tag tag-cobalt" : "tag tag-crimson";
+        badge.textContent = r.exact ? ("Exact " + r.hash) : "Digest Mismatch";
+      } else {
+        document.getElementById("pfStatusText").textContent = "Dataset " + id + " still unpacking; try again in a moment.";
+        badge.className = "tag tag-amber";
+        badge.textContent = "Not Ready";
       }
       renderTables();
     });
 
     document.getElementById("btnRunPfAll").addEventListener("click", () => {
+      const badge = document.getElementById("pfExactBadge");
       DATASET_ORDER.forEach(execPfFor);
-      document.getElementById("pfStatusText").textContent =
-        "Executed live Pathfinder pipeline across all 6 real datasets (3,754 frames): 6/6 exact path equivalence!";
-      document.getElementById("pfExactBadge").textContent = "6/6 Exact Match";
+      const total = DATASET_ORDER.length;
+      const failed = DATASET_ORDER.filter(id => !state.livePf[id] || !state.livePf[id].exact);
+      const passed = total - failed.length;
+      if (failed.length === 0) {
+        const w6 = state.livePf.walkers_6;
+        document.getElementById("pfStatusText").textContent =
+          "Verified " + passed + "/" + total + " datasets (3-run median, full path/node FNV-1a check): walkers_6 A-D " +
+          w6.adMs.toFixed(0) + " ms to A-F " + w6.efMs.toFixed(0) + " ms (" + (w6.adMs / Math.max(0.1, w6.efMs)).toFixed(2) + "x).";
+        badge.className = "tag tag-cobalt";
+        badge.textContent = passed + "/" + total + " Exact Match";
+      } else {
+        document.getElementById("pfStatusText").textContent =
+          "Path/node digest mismatch or missing run on: " + failed.join(", ") + " (" + passed + "/" + total + " passed).";
+        badge.className = "tag tag-crimson";
+        badge.textContent = passed + "/" + total + " Exact (" + failed.length + " FAIL)";
+      }
       renderTables();
     });
 
