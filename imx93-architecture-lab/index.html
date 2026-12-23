@@ -1013,7 +1013,7 @@
               </div>
             </div>
             <div style="font-size:10.8px;color:var(--ink-muted);margin-top:5px" id="pwrNoteText">
-              Apples-to-apples board+DRAM+PMIC+PHY (PHYTEC/SECO SOM). i.MX 93 SoC-only avg: 230 mW (AN13917).
+              Published PHYTEC SOM: 845/1,620 mW Linux idle/max (961 mW @ 15% duty); 320 mW is modeled SOM suspend. SoC-only avg: 230 mW (AN13917).
             </div>
           </div>
         </div>
@@ -1402,7 +1402,7 @@ def patch_F():
             </table>
           </div>
           <div style="font-size:11.2px;color:var(--ink-muted)">
-            *Whole SOM includes i.MX 93 + LPDDR4 + eMMC + PMIC + PHY (PHYTEC phyCORE-i.MX 93: 845 mW typ Linux idle / 1,620 mW max; SECO SMARC: 850 mW idle; ~320 mW in Linux Suspend + M33 TCM scan + LPDDR4X self-refresh).
+            *Whole SOM includes i.MX 93 + LPDDR4 + eMMC + PMIC + PHY. Published SOM specs: PHYTEC phyCORE-i.MX 93 = 845 mW typ Linux idle / 1,620 mW max (961 mW avg @ 15% duty, or 1,311 to 1,561 mW with +350 to 600 mW carrier board); SECO SMARC = 850 mW idle. The 320 mW Suspend+M33 figure is an engineering estimate (128.2 mW AN13917 SoC rails + ~192 mW modeled LPDDR4X self-refresh &amp; PMIC quiescent draw), not a published PHYTEC/SECO rating.
           </div>
         </div>
 
@@ -1854,7 +1854,7 @@ def patch_F():
     document.getElementById("valPwrImx").textContent = c.imxBoardAvgMw.toLocaleString() + " mW";
     document.getElementById("barPwrImx").style.width = Math.max(5, (c.imxBoardAvgMw / c.piAvgMw) * 100) + "%";
     document.getElementById("pwrNoteText").textContent =
-      "Whole module+DRAM+PMIC+PHY (PHYTEC/SECO SOM). i.MX 93 SoC-only avg: " + c.imxSocAvgMw + " mW (AN13917).";
+      "Published PHYTEC SOM: 845/1,620 mW Linux idle/max (961 mW @ 15% duty); 320 mW is modeled SOM suspend. SoC-only avg: " + c.imxSocAvgMw + " mW (AN13917).";
 
     // Electrical Tab Table
     document.getElementById("eeDutyLabel").textContent = state.eeDutyPct + "% Active / " + (100 - state.eeDutyPct) + "% Idle";
@@ -3404,7 +3404,7 @@ def patch_F():
       target: "role-specs",
       section: "Electrical & BOM Tab · NXP AN13917 Measurements",
       title: "Interactive 24-hour power, PoE, and memory BOM model",
-      body: "We switched to the <b>Electrical &amp; BOM</b> tab: drag the duty-cycle and mat-count sliders to compare Pi 5 whole-SBC power against both complete i.MX 93 SOM/baseboard power (PHYTEC/SECO: 320 mW suspend+scan, 1.62 W load) and NXP <code>AN13917</code> SoC-only rails (128.2 mW M33, 805.9 mW 2xA55).",
+      body: "We switched to the <b>Electrical &amp; BOM</b> tab: drag the duty-cycle and mat-count sliders to compare Pi 5 whole-SBC power against published PHYTEC/SECO SOM figures (845 to 850 mW Linux idle, 1.62 W max load; modeled 320 mW suspend+scan) and NXP <code>AN13917</code> SoC-only rails (128.2 mW M33, 805.9 mW 2xA55).",
       onEnter: () => activateRoleTab("tabBtnEe", "paneEe")
     }
   ];
