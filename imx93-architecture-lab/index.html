@@ -1215,10 +1215,10 @@ void m33_on_dma_scan_complete(const uint32_t curr_bitmap[GRID_WORDS], uint32_t n
           </div>
           <div class="patch-item new-patch">
             <div class="patch-item-hdr">
-              <span>4. Fixes rft-controller uint32 Board Timestamp Endianness Bug</span>
-              <span class="tag tag-cobalt">-27% real_648 Bytes</span>
+              <span>4. Fixes the 4-bit shift bug in the board scan counter</span>
+              <span class="tag tag-cobalt">-18% real_648 Bytes</span>
             </div>
-            <div>In <code>real_648</code>, <code>readout_board_timestamp</code> jumps backward 647 times (triggering false resets in <code>determine_time</code> and taking 27% of <code>real_648</code> Flip-XOR bytes: 7,189 B vs 5,250 B without it) because a little-endian <code>uint32</code> counter was unpacked big-endian (byte-swapping makes all 1,968 frames strictly monotonic). Direct M33 scan timestamps eliminate this parser bug.</div>
+            <div>In <code>real_648</code>, <code>readout_board_timestamp</code> jumps backward 647 times and triggers false clock resets. The value is a 20-bit scan counter packed with 4-bit shifts where 8-bit shifts were needed. All 1,968 values rebuild exactly from the true counter. Storing that counter takes the file from 7,189 B to 5,918 B.</div>
           </div>
         </div>
       </div>
